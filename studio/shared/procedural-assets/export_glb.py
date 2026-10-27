@@ -70,7 +70,7 @@ def build(a):
     elif b == 'basket': objs = [market.to_obj(market.basket_bm(p['radius'], p['h']), i, [wood], Vector((0, 0, p['h'] / 2)), (0, 0, 0), (1, 1, 1))]
     elif b == 'bread': objs = [market.to_obj(market.bread_bm(p['L'], p['W'], p['H'], 4), i, [bread_m], Vector((0, 0, p['H'] * 0.4)), (0, 0, 0), (1, 1, 1))]
     elif b == 'herb': objs = [market.to_obj(market.herb_bm(2), i, [green], Vector((0, 0, 0)), (0, 0, 0), (1, 1, 1))]
-    elif b == 'tree': vegetation.platane(i, (0, 0, 0), seed=7, height=p['height'], leaves=p['leaves']); objs = [o for o in bpy.data.objects if o.name.startswith(i)]
+    elif b == 'tree': vegetation.platane(i, (0, 0, 0), seed=p.get('seed', 7), height=p['height'], leaves=p['leaves'], leaf_scale=p.get('leaf_scale', 1.0), portable=p.get('portable', False)); objs = [o for o in bpy.data.objects if o.name.startswith(i)]
     elif b == 'person': objs = [figures.person(i, 0, 0, 0, 0.0, h=p['h'], seed=11, pose=p['pose'], child=p.get('child', False))]
     elif b == 'cafe_set': furniture.cafe_set_objs(Matrix.Identity(4), wood, iron, i); objs = [o for o in bpy.data.objects if o.name.startswith(i)]
     elif b == 'bench': furniture.bench_objs(Matrix.Identity(4), wood, iron, i); objs = [o for o in bpy.data.objects if o.name.startswith(i)]

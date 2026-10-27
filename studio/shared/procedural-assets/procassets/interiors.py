@@ -4,6 +4,65 @@ import bmesh
 from mathutils import Vector, Matrix
 from .geom import box, rbox, cyl, lathe, arc_tube
 
+def upholstery_parts(kind='sofa', sofa_width=1.8, detailed=False):
+    """Original study refinement: named soft parts, not a commercial replica.
+
+    Additive API; the historic low-detail sofa/armchair generators stay unchanged.
+    Each result is (semantic name, bmesh, material slot). Z-up metres; slot 0
+    upholstery, slot 1 legs. Superellipsoid cushions carry curved silhouettes,
+    unlike a normal map painted onto the earlier rounded-box studies.
+    """
+    if kind not in ('sofa','chair'): raise ValueError('Choose sofa or chair')
+    if not 1.4 <= sofa_width <= 3.4: raise ValueError('Sofa width outside reviewed generation bounds')
+    width,depth=(sofa_width,.88) if kind=='sofa' else (.82,.84)
+    parts=[]
+    def soft(name,center,size,exponent=.5,rings=14,sides=40):
+        bm=bmesh.new()
+        power=lambda v:math.copysign(abs(v)**exponent,v)
+        top=bm.verts.new((center[0],center[1],center[2]+size[2]/2))
+        rows=[]
+        for i in range(1,rings):
+            phi=math.pi*i/rings
+            rows.append([bm.verts.new((center[0]+size[0]/2*power(math.sin(phi))*power(math.cos(math.tau*j/sides)),
+                                      center[1]+size[1]/2*power(math.sin(phi))*power(math.sin(math.tau*j/sides)),
+                                      center[2]+size[2]/2*power(math.cos(phi)))) for j in range(sides)])
+        bottom=bm.verts.new((center[0],center[1],center[2]-size[2]/2))
+        for j in range(sides):bm.faces.new((top,rows[0][j],rows[0][(j+1)%sides]))
+        for a,b in zip(rows,rows[1:]):
+            for j in range(sides):bm.faces.new((a[j],b[j],b[(j+1)%sides],a[(j+1)%sides]))
+        for j in range(sides):bm.faces.new((rows[-1][j],bottom,rows[-1][(j+1)%sides]))
+        for face in bm.faces:face.smooth=True
+        bm.normal_update();parts.append((name,bm,0))
+    soft('base',(0,0,.235),(width-.05,depth-.025,.13),.3,10,40)
+    for side in [-1,1]:
+        soft('arm_left' if side<0 else 'arm_right',(side*(width/2-.085),0,.48),(.17,depth,.48),.45)
+    soft('back_frame',(0,-depth/2+.09,.59),(width-.26,.18,.55),.4)
+    count=(3 if width>2.3 else 2) if kind=='sofa' else 1
+    usable=width-.34
+    for i in range(count):
+        x=(i-(count-1)/2)*(usable/count)
+        soft('seat_'+str(i+1),(x,.055,.43),(usable/count-.012,depth-.22,.20),.45)
+        soft('back_'+str(i+1),(x,-depth/2+.18,.665),(usable/count-.014,.18,.44),.45)
+        if detailed:
+            # Lean the actual cushion geometry; a texture cannot repair its pose.
+            bm=parts[-1][1];center=Vector((x,-depth/2+.18,.665))
+            for v in bm.verts:v.co=center+Matrix.Rotation(math.radians(9),3,'X')@(v.co-center)
+            bm.normal_update()
+            # Fine continuous seam on the seat shoulder, not heavy applied piping.
+            seam=bmesh.new();r=usable/count-.012;phi=math.acos(.65**(1/.45))
+            pts=[]
+            for j in range(97):
+                a=math.tau*j/96
+                signed=lambda v:math.copysign(abs(v)**.45,v)
+                pts.append((x+r/2*math.sin(phi)**.45*signed(math.cos(a)),.055+(depth-.22)/2*math.sin(phi)**.45*signed(math.sin(a)),.43+.1*.65))
+            for a,b in zip(pts,pts[1:]):cyl(seam,a,b,.0018,.0018,5,0)
+            parts.append(('seat_seam_'+str(i+1),seam,2))
+    for x in [-width/2+.11,width/2-.11]:
+        for y in [-depth/2+.11,depth/2-.11]:
+            bm=bmesh.new();cyl(bm,(x,y,0),(x,y,.19),.025,.020,20,0)
+            parts.append(('leg_'+str(len(parts)),bm,1))
+    return parts
+
 def sofa_two_seat(w=1.8, d=0.88, h=0.8):   # mats: 0 fabric, 1 timber legs
     bm = bmesh.new(); sh = 0.42
     for sx in (-1, 1):

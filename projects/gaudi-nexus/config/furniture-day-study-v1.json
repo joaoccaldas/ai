@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "id": "furniture-day-study-v1",
+  "lifecycle": "candidate-private",
+  "purpose": "Rehearse work, dinner and guests with the same furniture.",
+  "representation": "independent-original-furniture-study; not IKEA products or affiliation",
+  "units": "metres",
+  "axes": "authoring Z-up; glTF Y-up",
+  "room": {
+    "width": 6,
+    "depth": 4.6,
+    "height": 2.85,
+    "input": "invented demonstration dimensions, not a scanned home"
+  },
+  "assets": {
+    "sofa": {
+      "path": "projects/gaudi-nexus/output/procassets-audit-2026-10-06/sofa_two_seat.glb",
+      "sha256": "f46fe3ae364fc87fd8a8214c8b30296dfab7e91d098ee684ee8cafff751783cd",
+      "decision": "ADAPT_SOURCE_DESIGN"
+    },
+    "chair": {
+      "path": "projects/gaudi-nexus/output/procassets-audit-2026-10-06/armchair.glb",
+      "sha256": "b4efb901421b15e85f944f7f40e93b0d10622036aaf3c2eab7fffa6f75fffc5c",
+      "decision": "ADAPT_SOURCE_DESIGN"
+    },
+    "table": {
+      "path": "projects/gaudi-nexus/output/procassets-audit-2026-10-06/community_table.glb",
+      "sha256": "c3f8e5470ce2d15877e2983eda992d04e866609bd78f0a9d5615d6763c8e5683",
+      "decision": "ADAPT"
+    },
+    "lamp": {
+      "path": "projects/gaudi-nexus/output/procassets-audit-2026-10-06/pendant_lamp.glb",
+      "sha256": "02406d981ee75f963632a89589eb85eac4ebcebcf315f437b67becd7c4aa9f28",
+      "decision": "REUSE_WITH_DERIVED_SURFACES"
+    },
+    "planter": {
+      "path": "projects/gaudi-nexus/output/decoration-study-2026-10-18/candidate/planter_ribbed.glb",
+      "sha256": "90d81a4f375f914c91d98ccec6860124480826b9b6f21e82bd4838e915174f59",
+      "decision": "REUSE"
+    }
+  },
+  "adaptations": {
+    "table": {
+      "generator": "procassets.public_realm.community_table",
+      "params": {
+        "L": 1.4,
+        "d": 0.8,
+        "h": 0.74
+      }
+    },
+    "shelf": {
+      "decision": "NEW",
+      "method": "Scene Kit panel composition",
+      "params": {
+        "width": 1.8,
+        "depth": 0.34,
+        "height": 1.65,
+        "panel": 0.018
+      }
+    }
+  },
+  "layouts": {
+    "work": {
+      "label": "Work",
+      "sentence": "The table stays by the window; the chair has room to move.",
+      "poses": {
+        "sofa": [
+          -2.35,
+          0.45,
+          0,
+          -90
+        ],
+        "chair": [
+          1.4,
+          -0.25,
+          0,
+          0
+        ],
+        "guest_chair": [
+          -0.9,
+          -1.25,
+          0,
+          50
+        ],
+        "table": [
+          1.4,
+          0.8,
+          0,
+          0
+        ],
+        "shelf": [
+          0,
+          2.08,
+          0,
+          0
+        ],
+        "lamp": [
+          1.4,
+          0.3,
+          2.75,
+          0
+        ],
+        "planter": [
+          2.5,
+          -1.5,
+          0,
+          0
+        ]
+      }
+    },
+    "dinner": {
+      "label": "Dinner",
+      "sentence": "The same table seats two; pulling out the front chair reveals a tight spot.",
+      "poses": {
+        "sofa": [
+          -2.35,
+          0.45,
+          0,
+          -90
+        ],
+        "chair": [
+          1.4,
+          -1.45,
+          0,
+          0
+        ],
+        "guest_chair": [
+          1.4,
+          0.65,
+          0,
+          180
+        ],
+        "table": [
+          1.4,
+          -0.4,
+          0,
+          0
+        ],
+        "shelf": [
+          0,
+          2.08,
+          0,
+          0
+        ],
+        "lamp": [
+          1.4,
+          0.3,
+          2.75,
+          0
+        ],
+        "planter": [
+          2.5,
+          -1.5,
+          0,
+          0
+        ]
+      }
+    },
+    "guests": {
+      "label": "Guests",
+      "sentence": "Move the table aside and bring the chairs into the conversation.",
+      "poses": {
+        "sofa": [
+          -2.35,
+          0.45,
+          0,
+          -90
+        ],
+        "chair": [
+          -0.05,
+          -0.7,
+          0,
+          55
+        ],
+        "guest_chair": [
+          0.35,
+          1.15,
+          0,
+          125
+        ],
+        "table": [
+          1.7,
+          1.75,
+          0,
+          0
+        ],
+        "shelf": [
+          0,
+          2.08,
+          0,
+          0
+        ],
+        "lamp": [
+          1.4,
+          0.3,
+          2.75,
+          0
+        ],
+        "planter": [
+          2.5,
+          -1.5,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "chairPulloutMetres": 0.65,
+  "correctionMetres": 0.35,
+  "finishNames": [
+    "Linen",
+    "Forest",
+    "Clay"
+  ],
+  "limits": [
+    "Atmospheric light presets are not a physical daylight simulation.",
+    "Clearance uses conservative rectangular footprints in an invented room.",
+    "No room scan, shopping feed, physical product or accessibility acceptance.",
+    "No Blender image rendering on this Mac.",
+    "Ceiling pendant is fixed; furniture moves do not imply rewiring."
+  ],
+  "finishes": {
+    "linen": {
+      "label": "Linen",
+      "colors": {
+        "fabric": "#dfd2bb",
+        "timber": "#fff4de",
+        "paint": "#657062",
+        "piping": "#95856d"
+      },
+      "roughness": 0.88
+    },
+    "forest": {
+      "label": "Forest",
+      "colors": {
+        "fabric": "#65746a",
+        "timber": "#b8a89c",
+        "paint": "#e3dfd3",
+        "piping": "#3b4d43"
+      },
+      "roughness": 0.92
+    },
+    "clay": {
+      "label": "Clay",
+      "colors": {
+        "fabric": "#c88e76",
+        "timber": "#ddc9ac",
+        "paint": "#dfd6c4",
+        "piping": "#8b5943"
+      },
+      "roughness": 0.9
+    }
+  },
+  "lighting": {
+    "neutral": {
+      "label": "Neutral",
+      "keyColor": "#fff5e6",
+      "keyIntensity": 2.6,
+      "keyPosition": [
+        4,
+        7,
+        2
+      ],
+      "fillIntensity": 0.35,
+      "hemisphere": 0.45,
+      "environment": 0.45,
+      "exposure": 1
+    },
+    "morning": {
+      "label": "Morning",
+      "keyColor": "#ffdfaa",
+      "keyIntensity": 3.4,
+      "keyPosition": [
+        5,
+        4,
+        -1
+      ],
+      "fillIntensity": 0.15,
+      "hemisphere": 0.3,
+      "environment": 0.28,
+      "exposure": 1
+    },
+    "evening": {
+      "label": "Evening",
+      "keyColor": "#ffc58e",
+      "keyIntensity": 2.5,
+      "keyPosition": [
+        1,
+        4,
+        3
+      ],
+      "fillIntensity": 0.12,
+      "hemisphere": 0.15,
+      "environment": 0.2,
+      "exposure": 0.95
+    }
+  },
+  "styles": {
+    "scandinavian": {
+      "label": "Scandinavian",
+      "title": "Quiet daylight",
+      "sentence": "Pale oak, woven fabric, a slatted wall piece and a low ceramic bowl.",
+      "light": "morning",
+      "decoration": "slats",
+      "colors": {
+        "fabric": "#d5c9b4",
+        "timber": "#fff0cf",
+        "paint": "#7c887c",
+        "plaster": "#eee8dc",
+        "stone": "#d9cdbc",
+        "metal": "#6d6d64",
+        "rug": "#c8bea2",
+        "accent": "#8b9c8d",
+        "art": "#c9ac76"
+      }
+    },
+    "german": {
+      "label": "German",
+      "title": "Ordered studio",
+      "sentence": "A graphite shelf, precise wall grid and a cylindrical desk vessel.",
+      "light": "neutral",
+      "decoration": "grid",
+      "colors": {
+        "fabric": "#64716e",
+        "timber": "#b39a7e",
+        "paint": "#3f4948",
+        "plaster": "#d3d6cc",
+        "stone": "#aab2ae",
+        "metal": "#293839",
+        "rug": "#7b8e8a",
+        "accent": "#bc6944",
+        "art": "#202e2e"
+      }
+    },
+    "italian": {
+      "label": "Italian",
+      "title": "Sculptural gallery",
+      "sentence": "Warm upholstery, a curved wall relief and a sculptural stone vessel.",
+      "light": "evening",
+      "decoration": "arc",
+      "colors": {
+        "fabric": "#b07559",
+        "timber": "#917057",
+        "paint": "#494e46",
+        "plaster": "#eadbc9",
+        "stone": "#c9c5b4",
+        "metal": "#827057",
+        "rug": "#bba58e",
+        "accent": "#6b755e",
+        "art": "#9e3824"
+      }
+    },
+    "spanish": {
+      "label": "Spanish",
+      "title": "Sunlit courtyard",
+      "sentence": "Chalk plaster, clay tones, a patterned rug and a terracotta vessel.",
+      "light": "morning",
+      "decoration": "sun",
+      "colors": {
+        "fabric": "#ddd4ba",
+        "timber": "#e4bf8e",
+        "paint": "#436f78",
+        "plaster": "#f2dfbf",
+        "stone": "#cca27f",
+        "metal": "#6a5544",
+        "rug": "#cc9174",
+        "accent": "#d6af7b",
+        "art": "#447c8a"
+      }
+    },
+    "brazilian": {
+      "label": "Brazilian",
+      "title": "Garden modern",
+      "sentence": "Rich timber, a botanical wall composition and a broad ceramic planter.",
+      "light": "morning",
+      "decoration": "leaf",
+      "colors": {
+        "fabric": "#77896b",
+        "timber": "#a76c42",
+        "paint": "#4d5e4c",
+        "plaster": "#e8dac1",
+        "stone": "#a99f7b",
+        "metal": "#514b35",
+        "rug": "#bda077",
+        "accent": "#bd6f46",
+        "art": "#e4ba54"
+      }
+    },
+    "usa": {
+      "label": "USA",
+      "title": "Open loft",
+      "sentence": "Cool fabric, dark metal, a graphic wall piece and stacked sculptural volumes.",
+      "light": "neutral",
+      "decoration": "blocks",
+      "colors": {
+        "fabric": "#9da9b2",
+        "timber": "#b09a87",
+        "paint": "#3e4c59",
+        "plaster": "#d4d5cc",
+        "stone": "#a0a6ab",
+        "metal": "#303e47",
+        "rug": "#748c99",
+        "accent": "#bf7252",
+        "art": "#d0b38a"
+      }
+    }
+  },
+  "styleScope": "Six original art directions inspired by places; not national definitions, replicas or a product catalogue."
+}

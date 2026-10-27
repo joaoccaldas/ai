@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import struct
+import math
 from pathlib import Path
 
 
@@ -32,9 +33,11 @@ def geometry_identity(doc, binary):
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--directory', type=Path, required=True)
+parser.add_argument('--manifest', type=Path)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[3]
-manifest = json.loads((root/'projects/gaudi-nexus/config/material-room-study-v1.json').read_text())
+manifest = json.loads((args.manifest or root/'projects/gaudi-nexus/config/material-room-study-v1.json').read_text())
+refined = manifest.get('recipeVersion',1)>=2
 for entry in manifest['assets'].values():
     assert hashlib.sha256((root/entry['path']).read_bytes()).hexdigest() == entry['sha256']
 results = []
@@ -43,9 +46,19 @@ for variant in manifest['variants']:
     doc, binary = read_glb(path)
     issues = json.loads(path.with_suffix('.glb.validation.json').read_text())['issues']
     assert issues['numErrors'] == issues['numWarnings'] == 0
-    assert len(doc['meshes']) == 12
-    assert len([n for n in doc['nodes'] if 'mesh' in n]) == 13
-    assert {n['name'] for n in doc['nodes'] if 'camera' in n} == {'StudyArrival', 'StudyObjects', 'StudyOverview'}
+    assert len(doc['meshes']) == (19 if refined else 12)
+    assert len([n for n in doc['nodes'] if 'mesh' in n]) == (21 if refined else 13)
+    assert {n['name'] for n in doc['nodes'] if 'camera' in n} == ({'StudyArrival', 'StudyObjects', 'StudyOverview'} | ({'StudyMirror','StudyCourtyard'} if refined else set()))
+    if refined:
+        mirrors=[n for n in doc['nodes'] if n.get('extras',{}).get('caldas_planar_mirror')==1]
+        assert len(mirrors)==1
+        mirror=mirrors[0];extra=mirror['extras']
+        assert extra['mirror_normal_gltf']==[0,0,-1]
+        assert mirror.get('rotation',[0,0,0,1])==[0,0,0,1]
+        assert extra['mirror_source_sha256']==manifest['assets']['mirror']['sha256']
+        assert extra['mirror_width_m']==manifest['mirror']['width'] and extra['mirror_height_m']==manifest['mirror']['height']
+        assert all(math.isfinite(v) for k in ['translation','rotation','scale','matrix'] for v in mirror.get(k,[]))
+        assert path.stat().st_size < 16*1024*1024
     markers = [n for n in doc['nodes'] if n.get('extras', {}).get('caldas_room_study') == 1]
     assert len(markers) == 1 and markers[0]['extras']['study_id'] == 'material-room-study-'+variant
     for i, placement in enumerate(manifest['placements']):

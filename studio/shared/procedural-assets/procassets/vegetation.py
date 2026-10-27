@@ -35,7 +35,20 @@ def _leaf_mat():
     mx=nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=0.35
     out=nt.nodes['Material Output']; nt.links.new(p.outputs['BSDF'],mx.inputs[1]); nt.links.new(tr.outputs['BSDF'],mx.inputs[2]); nt.links.new(mx.outputs['Shader'],out.inputs['Surface'])
     return m
-def platane(name,loc,seed,height=9.0,spread=5.2,leaves=9000):
+def _portable_mats():
+    """glTF-portable stand-ins: the authoring bark (procedural nodes) and leaf
+    (translucent mix shader) do not export; these keep leaf vertex colours."""
+    bark=bpy.data.materials.get('PlataneBarkPortable')
+    if not bark:
+        bark=bpy.data.materials.new('PlataneBarkPortable'); bark.use_nodes=True; p=bark.node_tree.nodes['Principled BSDF']
+        p.inputs['Base Color'].default_value=(0.42,0.38,0.29,1); p.inputs['Roughness'].default_value=0.88
+    leaf=bpy.data.materials.get('PlataneLeafPortable')
+    if not leaf:
+        leaf=bpy.data.materials.new('PlataneLeafPortable'); leaf.use_nodes=True; nt=leaf.node_tree; p=nt.nodes['Principled BSDF']
+        ca=nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name='Col'; nt.links.new(ca.outputs['Color'],p.inputs['Base Color'])
+        p.inputs['Roughness'].default_value=0.6; leaf.use_backface_culling=False
+    return bark,leaf
+def platane(name,loc,seed,height=9.0,spread=5.2,leaves=9000,leaf_scale=1.0,portable=False):
     rnd=random.Random(seed); bm=bmesh.new(); lbm=bmesh.new(); tips=[]
     def branch(p,d,L,r0,depth):
         steps=max(3,int(L/0.9)); rings=[]; pos=p.copy(); dd=d.copy(); rot=rnd.random()
@@ -64,7 +77,7 @@ def platane(name,loc,seed,height=9.0,spread=5.2,leaves=9000):
     pts=[t[0] for t in tips]
     for i in range(leaves):
         c=rnd.choice(pts)+Vector((rnd.gauss(0,0.55),rnd.gauss(0,0.55),rnd.gauss(0,0.4)))
-        s=rnd.uniform(0.11,0.19); nrm=Vector((rnd.gauss(0,.5),rnd.gauss(0,.5),rnd.uniform(0.3,1))).normalized()
+        s=rnd.uniform(0.11,0.19)*leaf_scale; nrm=Vector((rnd.gauss(0,.5),rnd.gauss(0,.5),rnd.uniform(0.3,1))).normalized()
         a=Vector((0,0,1)) if abs(nrm.z)<0.95 else Vector((1,0,0)); u=nrm.cross(a).normalized(); v=nrm.cross(u).normalized()
         rr=rnd.random()
         if rr<0.88: col=(rnd.uniform(.10,.17),rnd.uniform(.22,.33),rnd.uniform(.03,.07),1)
@@ -77,7 +90,7 @@ def platane(name,loc,seed,height=9.0,spread=5.2,leaves=9000):
     for tag,b in (('trunk',bm),('leaves',lbm)):
         me=bpy.data.meshes.new(f'{name}_{tag}'); b.to_mesh(me); b.free()
         o=bpy.data.objects.new(f'{name}_{tag}',me); o.location=loc; bpy.context.scene.collection.objects.link(o)
-        me.materials.append(_bark_mat() if tag=='trunk' else _leaf_mat())
+        me.materials.append((_portable_mats()[0] if tag=='trunk' else _portable_mats()[1]) if portable else (_bark_mat() if tag=='trunk' else _leaf_mat()))
         for pl in me.polygons: pl.use_smooth=True
     return
 def replace_trees():

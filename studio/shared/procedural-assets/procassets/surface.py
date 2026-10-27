@@ -5,8 +5,9 @@ Textures are generated with NumPy (no renderer, no scans, no third-party
 images), so rights stay with the repository owner. Each kind yields a colour
 map and a tangent-space normal map from the same height field; both tile.
 
-Kinds: stone (honed limestone), oak (quarter-sawn grain), gilt (worn gold
-leaf over bole), water (wind ripples; normal only, colour stays flat).
+Kinds: stone (honed limestone), stone_wet (the same stone after rain, with a
+puddle roughness map), oak (quarter-sawn grain), gilt (worn gold leaf over
+bole), water (wind ripples; normal only, colour stays flat).
 """
 import bpy
 import bmesh
@@ -47,17 +48,68 @@ def _mix(a, b, t):
     return np.array(a, np.float32) * (1 - t) + np.array(b, np.float32) * t
 
 
+def _stone(size, seed):
+    body = _octave_noise(size, seed, 7, 3)
+    speck = (_octave_noise(size, seed + 1, 3, 96, 0.4) > 0.66).astype(np.float32)
+    vein = np.abs(np.sin((_octave_noise(size, seed + 2, 5, 2) * 9.0) * np.pi))
+    vein = np.clip(1 - vein * 7.0, 0, 1) * 0.55
+    col = _mix((0.70, 0.66, 0.59), (0.82, 0.79, 0.72), body)
+    col = col * (1 - 0.10 * speck[..., None]) - 0.12 * vein[..., None]
+    return np.clip(col, 0, 1), body * 0.6 + vein * 0.25 - speck * 0.15
+
+
+def _puddles(size, seed):
+    """0 = damp surface, 1 = standing water; soft-edged, about a fifth of the area."""
+    return np.clip((_octave_noise(size, seed + 11, 5, 2, 0.5) - 0.56) * 12, 0, 1)
+
+
+def roughness(kind, seed=1, size=SIZE):
+    """Optional roughness map (0-1) for kinds whose response varies across the tile."""
+    if kind == 'stone_wet':
+        return 0.34 - 0.30 * _puddles(size, seed)   # damp stone 0.34, standing water 0.04
+    return None
+
+
 def generate(kind, seed=1, size=SIZE):
     """Return (colour RGB float array or None, normal RGB float array)."""
+    if kind in ('oak_quiet','oak_quiet_tintable'):
+        # Non-periodic-looking fibres from wrapped anisotropic noise, rather
+        # than the rejected high-contrast sinusoidal 'rope' grain. Tiles still
+        # wrap; appearance must be reviewed at the actual UV scale.
+        rng = np.random.default_rng(seed)
+        x = np.arange(size, dtype=np.float32) * 128 / size
+        y = np.arange(size, dtype=np.float32) * 4 / size
+        ix = np.floor(x).astype(int); iy = np.floor(y).astype(int)
+        tx = x-ix; ty = y-iy
+        tx = tx*tx*(3-2*tx); ty = ty*ty*(3-2*ty)
+        lattice = rng.random((4,128), dtype=np.float32)
+        a = lattice[iy[:,None]%4,ix[None,:]%128]
+        b = lattice[iy[:,None]%4,(ix[None,:]+1)%128]
+        c = lattice[(iy[:,None]+1)%4,ix[None,:]%128]
+        d = lattice[(iy[:,None]+1)%4,(ix[None,:]+1)%128]
+        fibre = (a*(1-tx)+b*tx)*(1-ty[:,None])+(c*(1-tx)+d*tx)*ty[:,None]
+        broad = _octave_noise(size,seed+7,5,3)
+        height = .35*fibre+.65*broad
+        col = (_mix((.82,.82,.82),(.9,.9,.9),height) if kind=='oak_quiet_tintable'
+               else _mix((.48,.33,.19),(.57,.42,.27),height))
+        return col, _normal_from_height(height,.18)
+    if kind == 'woven':
+        y,x = np.mgrid[:size,:size].astype(np.float32)/size
+        weave = np.sin(x*np.pi*128)*np.sin(y*np.pi*128)
+        noise = _octave_noise(size,seed,5,12)
+        value = .86+.05*noise+.015*weave
+        col = np.repeat(value[...,None],3,axis=2)
+        return col, _normal_from_height(.08*weave+.05*noise,.22)
     if kind == 'stone':
-        body = _octave_noise(size, seed, 7, 3)
-        speck = (_octave_noise(size, seed + 1, 3, 96, 0.4) > 0.66).astype(np.float32)
-        vein = np.abs(np.sin((_octave_noise(size, seed + 2, 5, 2) * 9.0) * np.pi))
-        vein = np.clip(1 - vein * 7.0, 0, 1) * 0.55
-        col = _mix((0.70, 0.66, 0.59), (0.82, 0.79, 0.72), body)
-        col = col * (1 - 0.10 * speck[..., None]) - 0.12 * vein[..., None]
-        height = body * 0.6 + vein * 0.25 - speck * 0.15
-        return np.clip(col, 0, 1), _normal_from_height(height, 2.4)
+        col, height = _stone(size, seed)
+        return col, _normal_from_height(height, 2.4)
+    if kind == 'stone_wet':
+        # Same stone and seed as 'stone', after rain: absorbed water darkens the
+        # porous body; standing water fills low spots and hides micro-relief.
+        col, height = _stone(size, seed)
+        puddle = _puddles(size, seed)
+        col = col * (0.62 - 0.12 * puddle[..., None])
+        return np.clip(col, 0, 1), _normal_from_height(height * (1 - puddle), 2.4)
     if kind == 'oak':
         warp = _octave_noise(size, seed, 5, 2)
         y = np.linspace(0, 1, size, endpoint=False, dtype=np.float32)[:, None]
@@ -116,6 +168,14 @@ def apply(material, kind, seed=1, size=SIZE):
     if col is not None:
         tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = _image(f'{material.name}_{kind}_colour', col, 'sRGB')
         nt.links.new(tex.outputs['Color'], p.inputs['Base Color'])
+    rough = roughness(kind, seed, size)
+    if rough is not None:
+        # Roughness in green, as glTF metallicRoughness expects; metallic stays 0.
+        rgb = np.stack([np.zeros_like(rough), rough, np.zeros_like(rough)], -1)
+        rtex = nt.nodes.new('ShaderNodeTexImage'); rtex.image = _image(f'{material.name}_{kind}_roughness', rgb, 'Non-Color')
+        sep = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(rtex.outputs['Color'], sep.inputs['Color'])
+        nt.links.new(sep.outputs['Green'], p.inputs['Roughness'])
     ntex = nt.nodes.new('ShaderNodeTexImage'); ntex.image = _image(f'{material.name}_{kind}_normal', nrm, 'Non-Color')
     nmap = nt.nodes.new('ShaderNodeNormalMap')
     nt.links.new(ntex.outputs['Color'], nmap.inputs['Color'])

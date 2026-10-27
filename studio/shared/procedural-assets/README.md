@@ -26,7 +26,7 @@ The inspected generators build their geometry in code; the new decoration studie
 `replace_*` / `populate` functions are **Gaudí scene adapters** (they swap primitives in that scene for these assets); the other functions are scene-independent.
 
 ## Use
-74 definitions in the inspected 18 October registry; a definition is not an accepted output. `--sheet` renders a contact sheet for visual QA:
+76 definitions in the inspected 18 October registry; a definition is not an accepted output. `--sheet` renders a contact sheet for visual QA:
 ```
 blender -b --factory-startup --python export_glb.py -- /tmp/sheet --sheet
 ```
@@ -74,3 +74,18 @@ See [the three environment studies](DETAIL_STUDIES_2026-10-18.md) for new mirror
 ## Decoration batch — 18 October 2026
 
 `planter_ribbed` and `lantern_louvred` add original supporting-prop studies. `vase_fluted_display` reuses the vessel with 32 flutes, 192 radial segments and two profile samples rather than 48/288/four. It is a deliberate visual variant, not automatically selected LOD. See [the measured review](DECORATION_AND_DISPLAY_2026-10-18.md). Eight bounded source checks cover this and the prior environment studies. Run geometry checks before export; bevel thin parts in their local frame before placement. No image rendering or production promotion occurs in this workflow.
+
+## Display interoperability trial — 18 October 2026
+
+`plinth_display_low` and `display_case_wide` reuse existing display generators with explicit dimensions. See [trial and limitations](DISPLAY_STUDIES_2026-10-18.md). `check_display_studies.py` adds bounded no-render geometry checks. Both GLBs pass Khronos validation and open in the existing Atlas; no external-engine or production acceptance is implied.
+
+## Nature assets (E03), 18 October 2026
+
+- `procassets/nature.py` adds `water_surface` and `paving_field`. Both are flat carriers for procedural surfaces.
+- `surface.py` adds `stone_wet`, which is the same stone and seed with a puddle roughness map. Existing `stone` pixels are unchanged.
+- The `tree` builder now reads optional `seed`, `leaf_scale` and `portable` params. Defaults reproduce `tree_platane`. `portable: true` replaces the bark and leaf shaders, which do not export, with glTF materials. Without it, the bark exports white.
+- New entries: `platane_s{7,19,31}_lod{0,1,2}`, `water_surface_tile` and `paving_field_{dry,wet}`.
+- Measured results: `projects/gaudi-nexus/output/nature-assets-2026-10-18/experiment-receipt.json`.
+  - Adopted: tree LOD set with instancing.
+  - Rejected: water plane for geo worlds.
+  - Rejected: puddle mask, because it repeats on every slab.

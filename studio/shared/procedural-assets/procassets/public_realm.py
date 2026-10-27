@@ -44,6 +44,24 @@ def community_table(L=4.8, d=1.0, h=0.8):  # mats: 0 timber, 1 steel
         for sy in (-d/2+0.1, d/2-0.1): cyl(bm, (sx, sy, 0), (sx, sy, h-0.1), 0.04, 0.035, 8, 1)
         box(bm, (sx, 0, h-0.12), (0.06, d-0.1, 0.05), 0, 1)
     return bm
+
+def community_table_parts(L=1.4, d=.8, h=.74):
+    """Named original study components, not a verified manufacturing assembly.
+
+    Keeps the historic generator unchanged. Returns name, bmesh, material slot.
+    """
+    if not 1.2<=L<=3 or not .6<=d<=1.2 or not .6<=h<=1:raise ValueError('Table study dimensions outside reviewed bounds')
+    from .geom import rbox
+    parts=[]
+    bm=bmesh.new();rbox(bm,(0,0,h-.025),(L,d,.05),.005,0,0,3);parts.append(('top',bm,0))
+    for ix,x in enumerate([-L/2+.18,L/2-.18]):
+        for iy,y in enumerate([-d/2+.12,d/2-.12]):
+            bm=bmesh.new();cyl(bm,(x,y,.008),(x,y,h-.05),.026,.026,24,0);parts.append((f'leg_{ix}_{iy}',bm,1))
+            bm=bmesh.new();cyl(bm,(x,y,0),(x,y,.012),.028,.028,24,0);parts.append((f'foot_{ix}_{iy}',bm,1))
+        bm=bmesh.new();rbox(bm,(x,0,h-.08),(.045,d-.15,.06),.003,0,0,2);parts.append((f'bearer_{ix}',bm,1))
+    for iy,y in enumerate([-d/2+.12,d/2-.12]):
+        bm=bmesh.new();rbox(bm,(0,y,h-.09),(L-.32,.035,.08),.003,0,0,2);parts.append((f'rail_{iy}',bm,1))
+    return parts
 def queue_rail(L=2.6, h=1.0):   # mat 0 steel
     bm = bmesh.new()
     for x in (-L/2, L/2): cyl(bm, (x, 0, 0.012), (x, 0, h), 0.025, 0.02, 10); lathe(bm, [(0.17, 0), (0.17, 0.015), (0.04, 0.03), (0, 0.03)], 16, 0, center=(x, 0, 0))

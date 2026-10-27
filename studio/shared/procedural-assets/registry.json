@@ -1407,6 +1407,400 @@
     0.35,
     1
    ]
+  },
+  {
+   "id": "plinth_display_low",
+   "builder": "gen",
+   "module": "interiors",
+   "func": "plinth_display",
+   "materials": [
+    "PlinthBody",
+    "PlinthTop"
+   ],
+   "params": {
+    "w": 0.8,
+    "d": 0.6,
+    "h": 0.55
+   },
+   "category": "exhibit",
+   "reuse": [
+    "studio/museum",
+    "studio/gallery",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.6,
+    0.35,
+    1
+   ]
+  },
+  {
+   "id": "display_case_wide",
+   "builder": "gen",
+   "module": "interiors",
+   "func": "display_case_glass",
+   "materials": [
+    "PlinthBody",
+    "Steel",
+    "Glass"
+   ],
+   "params": {
+    "w": 0.9,
+    "d": 0.5,
+    "h": 1.25
+   },
+   "category": "exhibit",
+   "reuse": [
+    "studio/museum",
+    "studio/jewelry",
+    "studio/gallery"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.6,
+    0.35,
+    1
+   ]
+  },
+  {
+   "id": "plinth_display_low_stone",
+   "builder": "gen",
+   "module": "interiors",
+   "func": "plinth_display",
+   "materials": [
+    "PlinthBody",
+    "PlinthTop"
+   ],
+   "params": {
+    "w": 0.8,
+    "d": 0.6,
+    "h": 0.55
+   },
+   "category": "exhibit",
+   "reuse": [
+    "studio/museum",
+    "studio/gallery",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.6,
+    0.35,
+    1
+   ],
+   "surfaces": {
+    "PlinthBody": "stone",
+    "PlinthTop": "stone"
+   },
+   "uv_metres": 0.3,
+   "surface_seed": 41
+  },
+  {
+   "id": "plinth_display_low_oak",
+   "builder": "gen",
+   "module": "interiors",
+   "func": "plinth_display",
+   "materials": [
+    "PlinthBody",
+    "PlinthTop"
+   ],
+   "params": {
+    "w": 0.8,
+    "d": 0.6,
+    "h": 0.55
+   },
+   "category": "exhibit",
+   "reuse": [
+    "studio/museum",
+    "studio/gallery",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.6,
+    0.35,
+    1
+   ],
+   "surfaces": {
+    "PlinthBody": "oak",
+    "PlinthTop": "oak"
+   },
+   "uv_metres": 0.3,
+   "surface_seed": 41
+  },
+  {
+   "id": "platane_s7_lod0",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 6000,
+    "seed": 7,
+    "leaf_scale": 1.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s7_lod1",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 1500,
+    "seed": 7,
+    "leaf_scale": 2.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s7_lod2",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 400,
+    "seed": 7,
+    "leaf_scale": 3.873,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s19_lod0",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 6000,
+    "seed": 19,
+    "leaf_scale": 1.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s19_lod1",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 1500,
+    "seed": 19,
+    "leaf_scale": 2.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s19_lod2",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 400,
+    "seed": 19,
+    "leaf_scale": 3.873,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s31_lod0",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 6000,
+    "seed": 31,
+    "leaf_scale": 1.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s31_lod1",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 1500,
+    "seed": 31,
+    "leaf_scale": 2.0,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "platane_s31_lod2",
+   "builder": "tree",
+   "params": {
+    "height": 9.0,
+    "leaves": 400,
+    "seed": 31,
+    "leaf_scale": 3.873,
+    "portable": true
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hotel",
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio"
+   ],
+   "anchor": "base_centre",
+   "notes": "Instancing/LOD study 2026-10-18: same seed keeps the branch skeleton across LODs; leaf_scale = sqrt(6000/leaves) keeps crown coverage. Portable materials; not a botanical replica."
+  },
+  {
+   "id": "water_surface_tile",
+   "builder": "gen",
+   "module": "nature",
+   "func": "water_surface",
+   "materials": [
+    "Water"
+   ],
+   "params": {
+    "w": 40.0,
+    "d": 40.0,
+    "seg": 1
+   },
+   "category": "landscape",
+   "reuse": [
+    "bellagio/nice",
+    "studio-kona",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "surfaces": {
+    "Water": "water"
+   },
+   "uv_metres": 40.0,
+   "surface_seed": 3,
+   "notes": "Material carrier: one ripple tile per 40 m; a runtime rescales the plane and texture repeat."
+  },
+  {
+   "id": "paving_field_dry",
+   "builder": "gen",
+   "module": "nature",
+   "func": "paving_field",
+   "materials": [
+    "Stone",
+    "Concrete"
+   ],
+   "params": {
+    "w": 3.0,
+    "d": 3.0,
+    "slab": 0.6,
+    "joint": 0.008,
+    "h": 0.04,
+    "tilt": 0.004,
+    "seed": 5
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "surfaces": {
+    "Stone": "stone"
+   },
+   "uv_metres": 0.6,
+   "surface_seed": 23,
+   "notes": "Dry/wet pair with identical geometry, UVs and stone seed, for KHR_materials_variants packaging."
+  },
+  {
+   "id": "paving_field_wet",
+   "builder": "gen",
+   "module": "nature",
+   "func": "paving_field",
+   "materials": [
+    "Stone",
+    "Concrete"
+   ],
+   "params": {
+    "w": 3.0,
+    "d": 3.0,
+    "slab": 0.6,
+    "joint": 0.008,
+    "h": 0.04,
+    "tilt": 0.004,
+    "seed": 5
+   },
+   "category": "landscape",
+   "reuse": [
+    "studio/hall",
+    "gaudi-nexus",
+    "bellagio",
+    "konam/rooms"
+   ],
+   "anchor": "base_centre",
+   "surfaces": {
+    "Stone": "stone_wet"
+   },
+   "uv_metres": 0.6,
+   "surface_seed": 23,
+   "notes": "Dry/wet pair with identical geometry, UVs and stone seed, for KHR_materials_variants packaging."
   }
  ]
 }
