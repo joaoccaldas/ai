@@ -38,27 +38,8 @@ let audience = build.audienceLocked
   ? (build.variant === 'external' ? 'external' : defaultAud)
   : (store.get('ondai.audience') || defaultAud);
 
-const PROJECT_URL = {
-  ai: 'https://joaoccaldas.github.io/ai/',
-  konam: 'https://joaoccaldas.github.io/konam/',
-  'studio-kona': 'https://joaoccaldas.github.io/studio-kona/web/public/',
-  noema: 'https://joaoccaldas.github.io/ai/projects/noema/site/human-meaning-atlas.html',
-  'sintra-ai': 'https://joaoccaldas.github.io/sintra-ai/automate/',
-  caldaspace: 'https://joaoccaldas.github.io/nasa-space-dashboard/',
-  bellagio: 'https://joaoccaldas.github.io/bellagio/worlds/vegas/',
-  'trek-tri-museum': 'https://joaoccaldas.github.io/canyonmuseum/',
-  canyonmuseum: 'https://joaoccaldas.github.io/canyonmuseum/',
-  sokai: 'https://joaoccaldas.github.io/ai/studio/sokai/',
-  belong: 'https://joaoccaldas.github.io/ai/belong/',
-  blockscreate: 'https://joaoccaldas.github.io/blockscreate/'
-};
-const ITEM_URL = {
-  studio: 'https://joaoccaldas.github.io/ai/',
-  'web-design': 'https://joaoccaldas.github.io/ai/',
-  gaudi: 'https://joaoccaldas.github.io/ai/',
-  trek: 'https://joaoccaldas.github.io/canyonmuseum/',
-  'discovery-lab': 'https://joaoccaldas.github.io/nasa-space-dashboard/'
-};
+// PROJECT_URL / ITEM_URL removed — link-registry.json (validated by tools/check-links.mjs)
+// is the single source of truth and already covers every project landing and item deep link.
 
 const UC_DEFS = (cat.useCaseDefs && cat.useCaseDefs.length
   ? cat.useCaseDefs
@@ -119,36 +100,12 @@ function matchesUc(i) { return !ucFilter || itemUseCases(i).includes(ucFilter); 
 function projectMeta(i) {
   return (cat.projects || []).find(p => p.id === i.project || p.id === i.id) || null;
 }
-const KONA = 'https://joaoccaldas.github.io/konam/';
-/** Map areas the Kona museum accepts as ?room=<id> (docs/APP.md in the konam repo; ids from app/hall.js + museum-data.js). */
-const KONA_AREAS = new Set(['hall', 'kona', 'pier', 'nave', 'sanctuary', 'hween', 'nike-running', 'bay-kona', 'bay-las-vegas',
-  'room-alien', 'room-horror', 'room-zombie', 'wing-kona-light', 'wing-against-the-clock',
-  'atlas-against-the-clock-hour', 'atlas-against-the-clock-mono', 'atlas-against-the-clock-tri']);
-const KONA_PAGES = {
-  'asset-canyon-speedmax-three-2005': 'Speedmax_Three_2005_Museum.html',
-  'asset-canyon-speedmax-2007': 'Speedmax_2007_Museum.html',
-  'asset-canyon-speedmax-al-2011': 'Speedmax_AL_2011_Museum.html',
-  'asset-canyon-speedmax-cf-2011': 'Speedmax_CF_2011_Museum.html',
-  canyon: 'Canyon_Collection.html'
-};
-/** Land on the exact room / bike, not the museum front door. */
-function deepLink(i) {
-  if (KONA_PAGES[i.id]) return KONA + KONA_PAGES[i.id];
-  if (i.project !== 'konam' && i.id !== 'canyon') return null;
-  const room = i.id.startsWith('room-kona-room-') ? i.id.slice('room-kona-room-'.length)
-    : i.id.startsWith('asset-atlas-') ? 'atlas-' + i.id.slice('asset-atlas-'.length) : null;
-  if (!room) return null;
-  const known = KONA_AREAS.has(room) || room.startsWith('atlas-');
-  return known ? `${KONA}?room=${room}` : null;
-}
+// KONA_AREAS / KONA_PAGES / deepLink() removed — link-registry.json already holds every
+// deep link (?room=, ?p=, Museum pages). The registry is validated by tools/check-links.mjs.
 function resolveUrl(i) {
   const mapped = REG?.items?.[i.id];
   if (mapped) return mapped.to ? (mapped.type === 'local' ? LOCAL_BASE + mapped.to : mapped.to) : null;
-  const deep = deepLink(i);
-  if (deep) return deep;
   if (i.url) return i.url;
-  if (ITEM_URL[i.id]) return ITEM_URL[i.id];
-  if (i.project && PROJECT_URL[i.project]) return PROJECT_URL[i.project];
   const sib = ITEMS.find(x => x.project && i.project && x.project === i.project && x.url);
   return sib ? sib.url : null;
 }

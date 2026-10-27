@@ -14,7 +14,7 @@ for (const rel of [
   'vendor/three@0.170.0/build/three.module.js',
   'vendor/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',
   'vendor/three@0.170.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm',
-  'img/about/joao.png'
+  'img/about/joao.webp'
 ]) assert.ok(existsSync(join(root, rel)), `missing ${rel}`);
 
 for (const rel of ['app.js', 'hero-gl.js', 'v2/lantern/lantern.js', 'v2/flagship/flagship.js', 'v2/hybrid/hybrid.js']) {
@@ -25,7 +25,7 @@ const profile = JSON.parse(read('profile.json'));
 assert.equal(profile.name, 'João Caldas');
 assert.ok(profile.longBio && profile.longBio.length > 80, 'longBio missing');
 assert.ok(profile.shortBio && profile.shortBio.includes('FP&A'), 'shortBio missing');
-assert.equal(profile.portrait, 'img/about/joao.png');
+assert.equal(profile.portrait, 'img/about/joao.webp');
 assert.ok(read('index.html').includes('id="about"'));
 const html = read('index.html');
 assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);

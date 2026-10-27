@@ -204,7 +204,7 @@
         "Brand spend"
       ],
       "brand": "mondelez",
-      "thumbnail": "img/about/mondelez.png",
+      "thumbnail": "img/about/mondelez.webp",
       "thumbnailAlt": "Mondelēz International logo",
       "sourceUrl": "",
       "sourceLabel": "",
@@ -229,7 +229,7 @@
         "Nordics"
       ],
       "brand": "mondelez",
-      "thumbnail": "img/about/mondelez.png",
+      "thumbnail": "img/about/mondelez.webp",
       "thumbnailAlt": "Mondelēz Sweden logo",
       "sourceUrl": "",
       "sourceLabel": "",
@@ -254,7 +254,7 @@
         "Nordics"
       ],
       "brand": "kao",
-      "thumbnail": "img/about/kao.png",
+      "thumbnail": "img/about/kao.webp",
       "thumbnailAlt": "Kao Corporation logo",
       "sourceUrl": "",
       "sourceLabel": "",
@@ -304,7 +304,7 @@
         "Nordics"
       ],
       "brand": "lavazza",
-      "thumbnail": "img/about/lavazza.png",
+      "thumbnail": "img/about/lavazza.webp",
       "thumbnailAlt": "Lavazza Sweden logo",
       "sourceUrl": "",
       "sourceLabel": "",
@@ -393,11 +393,11 @@
       "thumbnailLabel": "Speaker portrait"
     }
   ],
-  "portrait": "img/about/joao.png",
+  "portrait": "img/about/joao.webp",
   "portraitAlt": "João Caldas",
-  "speakerPortrait": "img/about/joao.png",
+  "speakerPortrait": "img/about/joao.webp",
   "speakerPortraitAlt": "João Caldas · FP&A Trends speaker portrait",
-  "logo": "img/about/onda-logo.png",
+  "logo": "img/about/onda-logo.webp",
   "logoAlt": "onda",
   "mark": "img/about/ondai-mark.svg",
   "surfingImage": "img/about/surfing.jpg",
@@ -409,5 +409,5 @@
   "interests": "Surfing · music · art · travel · friendships · AI experiments · design & interactive worlds",
   "expertise": "AI consulting; AI architecture; finance; strategy; operations.",
   "currentRole": "Cluster FP&A Director · Miele Nordics",
-  "instagramPortrait": "img/about/joao-instagram.png"
+  "instagramPortrait": "img/about/joao-instagram.webp"
 }
