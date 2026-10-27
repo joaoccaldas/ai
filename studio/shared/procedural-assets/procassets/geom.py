@@ -109,3 +109,24 @@ def panel(bm, outline, inset, bevel, y0, y1, mi=0):
             continue
         for i in range(n): fs.append(bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])))
     for f in fs: f.material_index = mi
+
+
+def apply_contact_ambient_occlusion(bm, ground_z=0.0, falloff=0.15, max_occlusion=0.45):
+    """Bake subtle ground-contact ambient occlusion into vertex Color_0 attribute.
+
+    Provides grounded contact shadows in real-time glTF viewports without raster textures.
+    Uses physically-based quadratic attenuation: occ = 1.0 - (1.0 - t)^2 * max_occlusion.
+    """
+    col = bm.loops.layers.color.get('Color_0') or bm.loops.layers.color.new('Color_0')
+    for f in bm.faces:
+        for loop in f.loops:
+            z = loop.vert.co.z
+            if z <= ground_z:
+                val = 1.0 - max_occlusion
+            elif z >= ground_z + falloff:
+                val = 1.0
+            else:
+                t = (z - ground_z) / falloff
+                val = 1.0 - ((1.0 - t) ** 2) * max_occlusion
+            loop[col] = (val, val, val, 1.0)
+

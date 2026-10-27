@@ -20,6 +20,8 @@ The inspected generators build their geometry in code; the new decoration studie
 | `procassets/surface.py` (2026-10-17) | opt-in procedural surfaces: metre-scaled box UVs and tileable NumPy textures (stone, oak, gilt, water ripples) as colour + tangent-space normal maps; no renderer, no third-party images |
 | `procassets/fabric.py` | supported membrane sag in world gravity, fixed edges and metre-scale displacement; visual approximation |
 | `procassets/contacts.py` | bounded footprint fitting on horizontal counters and static vertex contact against evaluated support meshes |
+| `procassets/exhibit.py` (2026-10-21) | Gaudí funicular catenary hanging model with brass gantry and planar mirror reflection well |
+| `procassets/civic_infrastructure.py` (2026-10-21) | 3x3m modular biophilic timber market stall with hygiene core; 2.4x1.2m permeable limestone paving unit with trencadís drain |
 | `registry.json` | asset id -> generator + parameters + intended reuse. `contract_id` maps to `projects/gaudi-nexus/scripts/asset_library_v1.py` |
 | `export_glb.py` | headless GLB exporter with a manifest (triangles, bbox, SHA-256) |
 

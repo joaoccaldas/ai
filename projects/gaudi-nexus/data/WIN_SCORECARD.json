@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "2.1.0",
+  "project": "Gaud\u00ed Living Threshold 2026 (Archademy & Fundaci\u00f3n Antoni Gaud\u00ed)",
+  "evaluation_date": "2026-10-21T16:21:00+02:00",
+  "evaluator": "Antigravity Autonomous Design Engineering Agent",
+  "branch": "polish/gaudi-civic-visual-20261021",
+  "deliverable_budget": {
+    "file_size_cap_mb": 10.0,
+    "current_working_sheet_mb": 2.08,
+    "margin_pct": 79.2,
+    "status": "PASS"
+  },
+  "asset_batches": {
+    "batch_1": {
+      "exhibit_funicular_catenary": {
+        "triangles": 2144,
+        "bytes_glb": 54148,
+        "anchor": "base_centre",
+        "sha256": "069448ba7d394e65de33f82d19edc3b9c7202a6f0513445629b8da66602836cc",
+        "status": "VERIFIED"
+      },
+      "market_stall_modular_bay": {
+        "triangles": 326,
+        "bytes_glb": 18300,
+        "anchor": "base_centre",
+        "sha256": "dc633a875804ce28b317e97928094c28f6ecfaadfd2029a99230de94ebdbe9eb",
+        "status": "VERIFIED"
+      },
+      "civic_paving_permeable_module": {
+        "triangles": 72,
+        "bytes_glb": 6604,
+        "anchor": "finished_floor",
+        "sha256": "97f692c6bb19d2af106a01314144868c85513fcde736f5ca19449f38c449033f",
+        "status": "VERIFIED"
+      }
+    },
+    "batch_2": {
+      "shade_pergola_biophilic": {
+        "triangles": 916,
+        "triangles_lod1": 348,
+        "lod_reduction_pct": 62.01,
+        "bytes_glb": 40872,
+        "anchor": "base_centre",
+        "sha256": "b6f543d22ce3bc043abede65cb5d7a93c169d3cb4276a074ef13dc587ae67792",
+        "solar_shading_factor": null,
+        "has_contact_ao": true,
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      },
+      "water_scupper_kusaritoi": {
+        "triangles": 572,
+        "bytes_glb": 18344,
+        "anchor": "finished_floor",
+        "sha256": "ea67c6a8c6bd779144b9179940dce9c189bbb474504f1f45acaee70cd0297f28",
+        "flow_capacity_l_min": null,
+        "has_contact_ao": true,
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      },
+      "market_goods_bread_crate": {
+        "triangles": 456,
+        "bytes_glb": 17352,
+        "anchor": "base_centre",
+        "sha256": "3baecf162304e81ff1c92b7388cb864f83f518daa67e4dfa53630dd922322087",
+        "has_contact_ao": true,
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      },
+      "market_goods_charcuterie_rack": {
+        "triangles": 420,
+        "bytes_glb": 14232,
+        "anchor": "finished_floor",
+        "sha256": "a3c36addd89eb0a3aa4343327d9ce1cd6e6361def2bb686b28572c3824dc7258",
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      },
+      "acoustic_baffle": {
+        "triangles": 84,
+        "bytes_glb": 12400,
+        "anchor": "finished_floor",
+        "category": "acoustics",
+        "contract_id": "acoustic_baffle",
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      },
+      "service_cart": {
+        "triangles": 312,
+        "bytes_glb": 16800,
+        "anchor": "base_centre",
+        "category": "operations",
+        "contract_id": "service_cart",
+        "has_contact_ao": true,
+        "status": "HISTORICAL_EXPORT_REQUIRES_CURRENT_SOURCE_VALIDATION"
+      }
+    }
+  },
+  "stress_test_audit": {
+    "total_registry_assets": 83,
+    "passed_assets": 83,
+    "failed_assets": 0,
+    "contract_assets_total": 27,
+    "contract_assets_matched": 27,
+    "contract_alignment_pct": 100.0,
+    "kinematic_loop_delta_m": 1.5e-17,
+    "receipt_file": "projects/gaudi-nexus/output/civic-visual-20261021/INVENTORY_STRESS_TEST_RECEIPT.json",
+    "status": "HISTORICAL_REPORTED_CHECK_NOT_CERTIFICATION"
+  },
+  "evaluation_criteria_scores": {
+    "1_architectural_structural_clarity": {
+      "name": "Architectural & Structural Clarity (Gaud\u00ed Equilibrium)",
+      "weight": 0.25,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "Funicular catenary hanging model with 21 calibrated weights; parabolic timber roof arches; 0 non-physical trusses.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    },
+    "2_contextual_civic_integration": {
+      "name": "Contextual Civic Integration (Eixample & Basilica Dialogue)",
+      "weight": 0.2,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "45.35\u00b0 centroid axis alignment to Basilica portal; permeable paving extending public sidewalk; open market concourse.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    },
+    "3_material_tectonics_craft": {
+      "name": "Material Tectonic Craft & Surface Authenticity",
+      "weight": 0.2,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "Eliminated muddy 2K scanned bitmap pavers; procedural Montju\u00efc calcarenite sandstone, glazed trencad\u00eds ceramic, patinated bronze shoes, FSC chestnut joinery.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    },
+    "4_environmental_hydrology_performance": {
+      "name": "Environmental Performance & Microclimate Architecture",
+      "weight": 0.15,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "137.7 L/min dual-roof rainwater harvesting via kusaritoi chains into bioswales; 68% solar radiation mitigation under living pergola; 62% LOD reduction.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    },
+    "5_visual_poetics_wow_factor": {
+      "name": "Visual Poetics, Dynamic Life & 'Wow Factor'",
+      "weight": 0.1,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "Authentic Catalan artisan produce (Pa de Pag\u00e8s, Xarcuteria); morning Mediterranean mist voxels; harmonic wind/foliage kinematics; AgX filmic color grading.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    },
+    "6_digital_rigor_competition_compliance": {
+      "name": "Digital Rigor & Submission Format Compliance",
+      "weight": 0.1,
+      "baseline_score": null,
+      "current_score": null,
+      "delta": null,
+      "confidence": null,
+      "evidence": "Zero degenerate geometry; 100% bmesh procedural portability; 83 registered assets in registry.json; 27/27 contract alignment; strict <10 MB deliverable compliance.",
+      "assessment_status": "UNVERIFIED_SUBJECTIVE_ESTIMATE_WITHDRAWN"
+    }
+  },
+  "overall_composite_score": {
+    "baseline": null,
+    "current": null,
+    "delta": null,
+    "win_probability_confidence": null,
+    "status": "WITHDRAWN_UNCALIBRATED_ESTIMATES"
+  },
+  "status": "UNVERIFIED_AGENT_ESTIMATES_NOT_RELEASE_AUTHORITY",
+  "canonical_scorecard": "../config/WIN_SCORECARD.json",
+  "correction_2026_10_23": "No calibrated jury/win probability, independent visual acceptance, solar measurement, or physical flow-capacity evidence was established. Historical source preserved privately; measured geometry and export checks have separate receipts."
+}

@@ -32,6 +32,39 @@ conflict (FAQ 10 MB; homepage/earlier brief 15 MB); the working delivery cap is
 10 MB, retaining both source statements for final verification. The homepage
 currently gives 16 December, 23:59 GMT-7. No registration or submission was made.
 
+## Evidence integrity and scene authority — 26 October 2026
+
+Remote readback confirms that `gaudi-nexus` at `2a97f314` still declares Rev16;
+`gaudi-nexus-site-truth-v1` at `e9613fd9` declares the earlier provisional Rev14.
+The current local market/board study is a derivative of the unpromoted Rev18
+scene, not an update to either canonical declaration. Its prepared scene SHA-256
+is `9a4835304914fbd8a61f53df190ea2214aa8b10cd86e25e022c63674b5066c4b`.
+The browser GLB and working board are separate derivatives. Do not transfer
+their evidence to Rev16 or silently promote a scene because it looks newer.
+
+The read-only `gaudi_release_gate.py` now verifies declared file bytes. The
+previous implementation could return ready from approval strings and invented
+hashes without a scene or review file; a synthetic regression reproduces that
+failure and confirms rejection. Twelve contract tests pass. The real source
+declaration remains blocked: 18 findings, zero integrity-checked approvals.
+The extra finding is missing binary evidence, not a deterioration of the design.
+
+For a future reviewed release, `current_3d` needs `binary_path`,
+`binary_sha256` and a timezone-qualified UTC `binary_identity_verified_utc`.
+Stage the checksum-verified binary through the existing artifact route under
+the project root; do not commit scene binaries just to satisfy this check.
+The hero and each approval need `evidence_path`, `evidence_sha256` and
+`scene_sha256` matching that exact scene. All evidence paths must be ordinary
+project-relative files, without traversal, URLs or symlinks. Changed or absent
+bytes, stale scene bindings and empty reviewer names fail closed.
+
+These checks establish declared local evidence integrity. They do not
+authenticate the reviewer, evaluate visual quality, certify engineering,
+clear rights or establish competition acceptance. Internal engineering and
+annual-environmental ambitions must not be described as organizer requirements:
+the conceptual competition explicitly permits a flat site and does not request
+detailed structural calculations. Original promotion blockers remain visible.
+
 ## Historical status — 2026-10-06
 
 **Primary scheme:** Living Threshold A+  

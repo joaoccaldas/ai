@@ -11,6 +11,40 @@ Threshold concept. It is not a final bill of quantities: quantities marked
 “design” must follow room layouts and measured clearances. Repeated objects
 should be instances of a few resolved families, not individually authored props.
 
+## 26 October evidence checkpoint
+
+Fresh organizer [FAQ](https://archademy.ai/faq/), [brief](https://fundacionantoniogaudi.org/concurso_arq_2026/GxAI_BRIEFING_ES.pdf)
+and [calendar](https://archademy.ai/) checks preserve the six weights below and
+flat-site scope. Deadline: 16 December, 23:59 GMT−7. The FAQ gives a 10 MB A1
+limit while the brief/homepage give 15 MB; keep the working A1 under 10 MB.
+One A1 JPEG/JPG and the optional special-award A4 remain distinct deliverables.
+An SVG alpha or a successful scene build is not a submission file.
+
+The canonical `gaudi-nexus` branch still declares Rev16. The current working
+market and A1 use the hash-pinned Rev18 derivative `9a483530…`; earlier plaza
+and later garden studies remain separately qualified. No source was promoted.
+The gate's previous synthetic complete fixture passed without actual evidence.
+The strengthened source gate now requires actual checksum-matched scene and
+review files, rejects wrong scene bindings and unsafe paths, and passes 12
+contract tests. The unchanged real declaration has 18 findings and zero
+integrity-checked approvals. These are integrity counts, not jury scores.
+
+| Official criterion | Evidence presently available | Next proof before acceptance |
+| --- | --- | --- |
+| Architecture/programme · 20 | Prepared-scene receipt contains 1,644.295745 m² of slab allocation and approximate category shares; market image and source plan/section exist | Reconcile net/gross/circulation and serviced layouts in one chosen scene. Reported slab area is not certified GFA or completed occupancy |
+| Plaza/context · 20 | Municipal source lineage and separate plaza/garden studies; historical sample flags one Hard and four Civic points beyond the authored plaza surface | Resolve the whole square, arrivals and building edge in the same scene; recheck samples. The scene surface is not a legal boundary |
+| Gaudí logic · 20 | Equal-point-load interpretation exhibit and structural design studies | Make the actual load/form and roof/joint relationship legible in one section/detail. Do not label the parabolic study a self-weight catenary or structural certification |
+| AI/coherence · 20 | Code, prepared-scene, image, GLB and A1 identities are available; rejected material studies retained | One source-bound decision sequence showing alternatives, rejection and the selected geometry; separate original render from portable approximation |
+| Passive strategies · 10 | Representative solar/seasonal geometric evidence and proposed shade/water elements | Show useful shade and a plausible ventilation/water/material strategy proportionate to the conceptual brief; no invented annual or hydraulic performance |
+| Visual presentation · 10 | Current market image and working A1 with pinned plan/section/method inputs | A convincing context hero, complete plaza plan, readable board hierarchy and final anonymous JPEG; rights and independent pixel review remain open |
+
+Work order remains design-led: reconcile the chosen scene and plaza edge;
+resolve one architectural bay and context hero; complete the board from that
+same scene; then stage the final files and named reviews. More props, a new
+renderer or another studio do not substitute for these proofs. Use the existing
+approved non-Mac rendering route only when a bounded source change and camera
+comparison are ready. This checkpoint did not render or dispatch a job.
+
 ## What the competition actually rewards
 
 The [organizer's brief](https://fundacionantoniogaudi.org/concurso_arq_2026/GxAI_BRIEFING_ES.pdf)

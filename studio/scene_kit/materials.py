@@ -141,3 +141,79 @@ def foliage(name, color):
     mat.node_tree.links.new(trans.outputs[0],mix.inputs[2])
     mat.node_tree.links.new(mix.outputs[0],mat.node_tree.nodes.get('Material Output').inputs[0])
     return mat
+
+
+def montjuic_limestone(name, anchor):
+    """Warm Montjuïc calcarenite sandstone flagstone surface."""
+    mat, bs = surface(name, (.58, .54, .47), .74)
+    vec = coordinates(mat, anchor)
+    # Stratified sandstone grain
+    grain = noise(mat, vec, scale=2.2, detail=4)
+    mat.node_tree.links.new(
+        ramp(mat, grain, (.52, .48, .42), (.65, .60, .52)),
+        bs.inputs['Base Color']
+    )
+    bump(mat, bs, noise(mat, vec, scale=120), .0012, .25)
+    mat['material_role'] = 'civic_paving_stone'
+    return mat
+
+
+def trencadis_ceramic(name, anchor):
+    """Glazed Catalan ceramic mosaic (trencadís) with high-gloss clearcoat."""
+    mat, bs = surface(name, (.72, .68, .62), .22)
+    bs.inputs['Coat Weight'].default_value = .65
+    bs.inputs['Coat Roughness'].default_value = .12
+    vec = coordinates(mat, anchor)
+    # Multi-hue glazed ceramic shards
+    shards = noise(mat, vec, scale=18, detail=1)
+    mat.node_tree.links.new(
+        ramp(mat, shards, (.15, .35, .52), (.85, .72, .28)),
+        bs.inputs['Base Color']
+    )
+    bump(mat, bs, noise(mat, vec, scale=35), .0008, .35)
+    mat['material_role'] = 'trencadis_mosaic'
+    return mat
+
+
+def patinated_copper(name, anchor):
+    """Oxidized architectural copper with verdigris patina and bronze base."""
+    mat, bs = surface(name, (.22, .48, .42), roughness=.52, metallic=.65)
+    vec = coordinates(mat, anchor)
+    patina = noise(mat, vec, scale=8.5, detail=3)
+    mat.node_tree.links.new(
+        ramp(mat, patina, (.42, .26, .14), (.18, .54, .45)),
+        bs.inputs['Base Color']
+    )
+    bump(mat, bs, noise(mat, vec, scale=45), .0006, .35)
+    mat['material_role'] = 'patinated_bronze_hardware'
+    return mat
+
+
+def aged_oak_joinery(name, anchor):
+    """Weathered Catalan chestnut / oak timber with anisotropic grain."""
+    mat, bs = surface(name, (.46, .32, .20), roughness=.68, metallic=0.0)
+    vec = coordinates(mat, anchor)
+    grain = noise(mat, vec, scale=14.0, detail=4)
+    mat.node_tree.links.new(
+        ramp(mat, grain, (.38, .25, .15), (.55, .39, .24)),
+        bs.inputs['Base Color']
+    )
+    bump(mat, bs, noise(mat, vec, scale=85), .0010, .28)
+    mat['material_role'] = 'fsc_timber_joinery'
+    return mat
+
+
+def terracotta_tile(name, anchor):
+    """Warm kiln-fired Iberian terracotta tile with mineral inclusions."""
+    mat, bs = surface(name, (.62, .28, .16), roughness=.82, metallic=0.0)
+    vec = coordinates(mat, anchor)
+    variation = noise(mat, vec, scale=5.0, detail=2)
+    mat.node_tree.links.new(
+        ramp(mat, variation, (.54, .22, .12), (.68, .34, .20)),
+        bs.inputs['Base Color']
+    )
+    bump(mat, bs, noise(mat, vec, scale=60), .0015, .4)
+    mat['material_role'] = 'artisan_terracotta'
+    return mat
+
+

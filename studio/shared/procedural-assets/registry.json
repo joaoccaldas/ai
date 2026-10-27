@@ -1407,6 +1407,255 @@
     0.35,
     1
    ]
+  },
+  {
+   "id": "exhibit_funicular_catenary",
+   "contract_id": "funicular_catenary_model",
+   "builder": "gen",
+   "module": "exhibit",
+   "func": "funicular_catenary_bm",
+   "materials": [
+    "Timber",
+    "Mirror",
+    "Brass",
+    "Steel"
+   ],
+   "params": {
+    "w": 3.2,
+    "d": 1.8,
+    "h": 2.4
+   },
+   "category": "cultural_exhibit",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/museum"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.5,
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "id": "market_stall_modular_bay",
+   "contract_id": "modular_market_stall",
+   "builder": "gen",
+   "module": "civic_infrastructure",
+   "func": "market_bay_bm",
+   "materials": [
+    "Timber",
+    "Canvas",
+    "Terracotta",
+    "Steel",
+    "Brass"
+   ],
+   "params": {
+    "w": 3.0,
+    "d": 2.8,
+    "h": 2.8
+   },
+   "category": "market",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/market"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.6,
+    -0.4,
+    0.7
+   ]
+  },
+  {
+   "id": "civic_paving_permeable_module",
+   "contract_id": "permeable_paving_unit",
+   "builder": "gen",
+   "module": "civic_infrastructure",
+   "func": "permeable_paving_bm",
+   "materials": [
+    "Stone",
+    "Concrete",
+    "Ceramic"
+   ],
+   "params": {
+    "w": 2.4,
+    "d": 1.2,
+    "h": 0.06
+   },
+   "category": "civic_paving",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/public_realm"
+   ],
+   "anchor": "finished_floor",
+   "inspection_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "shade_pergola_biophilic",
+   "contract_id": "biophilic_timber_pergola",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "shade_pergola_bm",
+   "materials": [
+    "Timber",
+    "Brass",
+    "Stem",
+    "LeafSilver",
+    "Petal"
+   ],
+   "params": {
+    "w": 4.8,
+    "d": 3.6,
+    "h": 3.2
+   },
+   "category": "landscape_shade",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/landscape"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.7,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "water_scupper_kusaritoi",
+   "contract_id": "parabolic_water_scupper",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "water_scupper_bm",
+   "materials": [
+    "Brass",
+    "Brass",
+    "Stone",
+    "Concrete"
+   ],
+   "params": {
+    "eave_h": 4.2,
+    "cup_count": 14
+   },
+   "category": "rainwater_harvesting",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/civic_infrastructure"
+   ],
+   "anchor": "finished_floor",
+   "inspection_direction": [
+    0.5,
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "id": "market_goods_bread_crate",
+   "contract_id": "artisan_bread_display",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "market_goods_bread_bm",
+   "materials": [
+    "Timber",
+    "Fabric",
+    "Bread"
+   ],
+   "params": {},
+   "category": "market_goods",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/market"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.0,
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "market_goods_charcuterie_rack",
+   "contract_id": "charcuterie_curing_rack",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "market_goods_charcuterie_bm",
+   "materials": [
+    "CastIron",
+    "Brass",
+    "HamDark",
+    "FuetWhite"
+   ],
+   "params": {},
+   "category": "market_goods",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/market"
+   ],
+   "anchor": "finished_floor",
+   "inspection_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "acoustic_baffle",
+   "contract_id": "acoustic_baffle",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "acoustic_baffle_bm",
+   "materials": [
+    "Timber",
+    "Steel"
+   ],
+   "params": {
+    "length": 2.4,
+    "depth": 0.04,
+    "height": 0.18
+   },
+   "category": "acoustics",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/market"
+   ],
+   "anchor": "finished_floor",
+   "inspection_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "service_cart",
+   "contract_id": "service_cart",
+   "builder": "gen",
+   "module": "civic_amenities",
+   "func": "service_cart_bm",
+   "materials": [
+    "Steel",
+    "Timber",
+    "Rubber"
+   ],
+   "params": {
+    "w": 0.9,
+    "d": 0.55,
+    "h": 0.95
+   },
+   "category": "operations",
+   "reuse": [
+    "gaudi-nexus",
+    "studio/market"
+   ],
+   "anchor": "base_centre",
+   "inspection_direction": [
+    0.7,
+    -0.5,
+    0.5
+   ]
   }
  ]
 }

@@ -49,6 +49,8 @@ CATALOG = {
  'Stone': ((.66,.63,.58), .82, 0.), 'Water': ((.03,.09,.1), .04, 0.), 'Cloud': ((.96,.96,.97), 1., 0.),
  'GlobeSea': ((.11,.2,.27), .38, 0.), 'Graticule': ((.83,.79,.66), .45, 0.), 'Screen': ((.015,.02,.025), .12, 0.),
  'SignalGreen': ((.2,.85,.45), .3, 0.), 'SignalAmber': ((1.,.62,.12), .3, 0.), 'SignalRed': ((.95,.18,.12), .3, 0.),
+ 'Bread': ((0.62, 0.38, 0.14), 0.75, 0.0), 'HamDark': ((0.42, 0.12, 0.08), 0.55, 0.0),
+ 'FuetWhite': ((0.82, 0.78, 0.72), 0.85, 0.0), 'Bronze': ((0.52, 0.38, 0.18), 0.35, 0.85),
 }
 def catmat(name):
     col, rough, metal = CATALOG[name]; m = mat('C_' + name, col, rough, metal); p = m.node_tree.nodes['Principled BSDF']

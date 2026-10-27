@@ -26,6 +26,10 @@ offline render is not a mobile performance pass.
 | entourage | civic figures with tapered limbs, shoes, hair, bags | architectural entourage, not scanned people |
 | lighting | solar direction, daylight, Metal/CPU Cycles presets | location/date/time/UTC offset explicit |
 | market | serving frames, cabinets, shelves, removable shade/signboard and an equal-point-load teaching table | floor-centred metres; customer front and declared load model explicit |
+| market_bay | 3x3m modular biophilic timber stall, terracotta produce bins, linen awning, service core | scalable market bay; caller sets orientation |
+| exhibit | Gaudí funicular catenary hanging model with planar inversion mirror | culture centre interpretation; floor-anchored metres |
+| paving | modular permeable limestone flags, 4mm gravel joints, trencadís drainage channel | civic plaza paving; finished floor level |
+| particles | deterministic roof-drip splash dynamics, morning mist, botanical pollen drift | environmental physics parameters; metres/seconds |
 | landscape | seeded herbs, lavender, stone curbs, timber seating | proposed planting; caller checks placement and circulation |
 | collision | separate low-poly static trunk, seat and stall profiles | suggested friction/restitution; engine integration remains caller responsibility |
 | visibility | sampled camera clearance with render visibility and restored viewport state | catches near obstructions; does not prove the entire composition is clear |
