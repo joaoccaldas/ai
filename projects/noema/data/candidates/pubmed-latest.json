@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-01T04:53:52.710789+00:00",
+  "generated_at": "2026-12-04T13:57:32.223094+00:00",
   "status": "CANDIDATE_ONLY_HUMAN_REVIEW_REQUIRED",
   "principle": "PubMed metadata and search relevance are not evidence. Historical diagnosis is forbidden. Relevance gates optimize review precision and do not imply evidentiary quality.",
   "query_stats": {
@@ -11,12 +11,12 @@
     },
     "ecstatic_neurology": {
       "query": "((ecstatic[Title/Abstract]) OR (mystical[Title/Abstract]) OR (\"religious experience\"[Title/Abstract]) OR (\"spiritual experience\"[Title/Abstract])) AND ((epilepsy[Title/Abstract]) OR (seizure[Title/Abstract]) OR (insula[Title/Abstract]) OR (\"temporal lobe\"[Title/Abstract]) OR (neuro*[Title/Abstract]))",
-      "pmids_returned": 6,
+      "pmids_returned": 5,
       "title_relevant": 0
     },
     "neurodiversity_religion": {
       "query": "((autism[Title/Abstract]) OR (autistic[Title/Abstract]) OR (ADHD[Title/Abstract]) OR (neurodiversity[Title/Abstract]) OR (neurodivergent[Title/Abstract])) AND ((religion[Title/Abstract]) OR (religiosity[Title/Abstract]) OR (religious[Title/Abstract]) OR (spirituality[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (faith[Title/Abstract]))",
-      "pmids_returned": 8,
+      "pmids_returned": 9,
       "title_relevant": 3
     },
     "sleep_visions": {
@@ -37,7 +37,7 @@
     "psychedelic_ritual": {
       "query": "((psychedelic[Title/Abstract]) OR (psilocybin[Title/Abstract]) OR (ayahuasca[Title/Abstract]) OR (entheogen*[Title/Abstract]) OR (hallucinogen*[Title/Abstract])) AND ((ritual[Title/Abstract]) OR (ceremony[Title/Abstract]) OR (religion[Title/Abstract]) OR (religious[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (mystical[Title/Abstract]))",
       "pmids_returned": 15,
-      "title_relevant": 1
+      "title_relevant": 2
     }
   },
   "records": [
@@ -92,6 +92,41 @@
         "pmcid": "pmc-id: PMC13789498;",
         "doi": "10.18502/ijps.v21i3.21862",
         "pii": "IJPS-21-262"
+      },
+      "pubtypes": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "43128564",
+      "queries": [
+        "psychedelic_ritual"
+      ],
+      "status": "CANDIDATE_UNREVIEWED",
+      "source_family": "PUBMED",
+      "candidate_only": true,
+      "relevance_gate": "TITLE_TWO_GROUP_MATCH",
+      "title": "Mystical Experiences and Psychological Insights in Psilocybin-Assisted Cognitive Behavioral Therapy for Major Depressive Disorder.",
+      "pubdate": "2026 Dec 1",
+      "source": "Psychedelic Med (New Rochelle)",
+      "authors": [
+        "Weintraub MJ",
+        "Ichinose MC",
+        "Bergman RL",
+        "Eales L",
+        "Jeffrey JK",
+        "Shapiro B",
+        "Artin H",
+        "Barnett G",
+        "Grob CS",
+        "Miklowitz DJ"
+      ],
+      "articleids": {
+        "pubmed": "43128564",
+        "pmc": "PMC13823757",
+        "pmcid": "pmc-id: PMC13823757;embargo-date: 2027/12/01;",
+        "doi": "10.1177/28314425261512592",
+        "pii": "10.1177_28314425261512592"
       },
       "pubtypes": [
         "Journal Article"
@@ -159,9 +194,9 @@
     }
   ],
   "counts": {
-    "unique_candidates": 4,
+    "unique_candidates": 5,
     "query_count": 7,
-    "retrieved_before_title_gate": 27,
+    "retrieved_before_title_gate": 28,
     "rejected_by_title_gate": 23,
     "summary_batches": 1
   }
