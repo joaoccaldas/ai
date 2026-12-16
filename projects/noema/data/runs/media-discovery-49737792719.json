@@ -1,0 +1,33 @@
+{
+  "run_id": "media-discovery-49737792719",
+  "task_type": "MEDIA_DISCOVERY",
+  "status": "COMPLETED_PENDING_REVIEW",
+  "started_at": "2026-12-16T06:46:48.508548+00:00",
+  "completed_at": "2026-12-16T06:46:48.508548+00:00",
+  "input_refs": [
+    "Wikimedia Commons",
+    "projects/noema/data/reference/belief-catalog-v1.json"
+  ],
+  "artifact_digests": {
+    "wikimedia-media-candidates": "sha256:8e95a8cb06a5dbb1b3d65738ce45dfb8739c44b2f32f0d6d5e30d8b0e47cb422"
+  },
+  "sources_examined": 11,
+  "new_candidates": 15,
+  "candidate_updates": 0,
+  "contradictions": 0,
+  "dating_revisions": 0,
+  "relationships_generated": 0,
+  "hypotheses_revisited": 0,
+  "hypotheses_promoted": 0,
+  "confidence_or_scope_changes": 0,
+  "review_items_created": 15,
+  "errors": [],
+  "summary": "Discovered 15 Wikimedia Commons media candidates across 11 entities; none are public until identity and rights are approved.",
+  "code_commit": "f83a56817ef9ce235ea0f7a6ede8fd8d542701e7",
+  "epistemic_guards": {
+    "model_output_is_evidence": false,
+    "unknown_is_absent": false,
+    "similarity_implies_descent": false,
+    "automatic_claim_promotion": false
+  }
+}
