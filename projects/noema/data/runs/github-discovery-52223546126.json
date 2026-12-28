@@ -1,0 +1,32 @@
+{
+  "run_id": "github-discovery-52223546126",
+  "task_type": "GITHUB_DISCOVERY",
+  "status": "COMPLETED",
+  "started_at": "2026-12-28T04:22:17.545205+00:00",
+  "completed_at": "2026-12-28T04:22:17.545205+00:00",
+  "input_refs": [
+    ".github/workflows/noema-discovery.yml"
+  ],
+  "artifact_digests": {
+    "noema-crossref-candidates": "sha256:81dad3aff0042fe06f37a399e6748c000e309d57b518ea35c5b5512a086a79c4"
+  },
+  "sources_examined": 0,
+  "new_candidates": 95,
+  "candidate_updates": 0,
+  "contradictions": 0,
+  "dating_revisions": 0,
+  "relationships_generated": 0,
+  "hypotheses_revisited": 0,
+  "hypotheses_promoted": 0,
+  "confidence_or_scope_changes": 0,
+  "review_items_created": 30,
+  "errors": [],
+  "summary": "Crossref discovery produced 95 unreviewed candidates and 30 priority items.",
+  "code_commit": "27bbdb5fabefc71bc51989fce348a4d5c02b48b6",
+  "epistemic_guards": {
+    "model_output_is_evidence": false,
+    "unknown_is_absent": false,
+    "similarity_implies_descent": false,
+    "automatic_claim_promotion": false
+  }
+}
