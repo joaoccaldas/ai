@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-25T04:49:58.076781+00:00",
+  "generated_at": "2026-12-29T04:55:35.931856+00:00",
   "status": "CANDIDATE_ONLY_HUMAN_REVIEW_REQUIRED",
   "principle": "PubMed metadata and search relevance are not evidence. Historical diagnosis is forbidden. Relevance gates optimize review precision and do not imply evidentiary quality.",
   "query_stats": {
@@ -36,11 +36,44 @@
     },
     "psychedelic_ritual": {
       "query": "((psychedelic[Title/Abstract]) OR (psilocybin[Title/Abstract]) OR (ayahuasca[Title/Abstract]) OR (entheogen*[Title/Abstract]) OR (hallucinogen*[Title/Abstract])) AND ((ritual[Title/Abstract]) OR (ceremony[Title/Abstract]) OR (religion[Title/Abstract]) OR (religious[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (mystical[Title/Abstract]))",
-      "pmids_returned": 19,
+      "pmids_returned": 18,
       "title_relevant": 4
     }
   },
   "records": [
+    {
+      "pmid": "43192447",
+      "queries": [
+        "psychedelic_ritual"
+      ],
+      "status": "CANDIDATE_UNREVIEWED",
+      "source_family": "PUBMED",
+      "candidate_only": true,
+      "relevance_gate": "TITLE_TWO_GROUP_MATCH",
+      "title": "Closed eyes, open vision: Ayahuasca-induced alpha-band functional brain networks correlate with visual and mystical experiences.",
+      "pubdate": "2027 Feb",
+      "source": "J Psychiatr Res",
+      "authors": [
+        "de O Toutain TGL",
+        "Wießner I",
+        "Miranda JGV",
+        "do Rosário RS",
+        "Palhano-Fontes F",
+        "Alves CL",
+        "Rodrigues FA",
+        "de Sena EP",
+        "Thielemann C",
+        "de Araujo DB"
+      ],
+      "articleids": {
+        "pubmed": "43192447",
+        "doi": "10.1016/j.jpsychires.2026.12.010",
+        "pii": "S0022-3956(26)00598-4"
+      },
+      "pubtypes": [
+        "Journal Article"
+      ]
+    },
     {
       "pmid": "43206512",
       "queries": [
@@ -122,39 +155,6 @@
         "pmcid": "pmc-id: PMC13789498;",
         "doi": "10.18502/ijps.v21i3.21862",
         "pii": "IJPS-21-262"
-      },
-      "pubtypes": [
-        "Journal Article"
-      ]
-    },
-    {
-      "pmid": "43192447",
-      "queries": [
-        "psychedelic_ritual"
-      ],
-      "status": "CANDIDATE_UNREVIEWED",
-      "source_family": "PUBMED",
-      "candidate_only": true,
-      "relevance_gate": "TITLE_TWO_GROUP_MATCH",
-      "title": "Closed eyes, open vision: Ayahuasca-induced alpha-band functional brain networks correlate with visual and mystical experiences.",
-      "pubdate": "2026 Dec 10",
-      "source": "J Psychiatr Res",
-      "authors": [
-        "de O Toutain TGL",
-        "Wießner I",
-        "Miranda JGV",
-        "do Rosário RS",
-        "Palhano-Fontes F",
-        "Alves CL",
-        "Rodrigues FA",
-        "de Sena EP",
-        "Thielemann C",
-        "de Araujo DB"
-      ],
-      "articleids": {
-        "pubmed": "43192447",
-        "doi": "10.1016/j.jpsychires.2026.12.010",
-        "pii": "S0022-3956(26)00598-4"
       },
       "pubtypes": [
         "Journal Article"
