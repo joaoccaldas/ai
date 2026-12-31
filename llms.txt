@@ -1,0 +1,8 @@
+# Caldas Studio — WebGL Concept Gallery & AI Leadership
+
+> Immersive WebGL showcase of interactive 3D website concepts, spatial storefronts, and AI finance leadership by João Caldas (Joao Caldas).
+
+- Live URL: https://joaoccaldas.github.io/ai/
+- Source Repository: https://github.com/joaoccaldas/ai
+- Creator: João Caldas (Joao Caldas / @joaoccaldas) — https://joaoccaldas.github.io/ (GitHub: https://github.com/joaoccaldas)
+- Details: Showcases spatial web design concepts, Belong Festival experiences, and AI leadership projects.
