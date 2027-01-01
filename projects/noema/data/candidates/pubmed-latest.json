@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-29T04:55:35.931856+00:00",
+  "generated_at": "2027-01-01T13:14:10.071649+00:00",
   "status": "CANDIDATE_ONLY_HUMAN_REVIEW_REQUIRED",
   "principle": "PubMed metadata and search relevance are not evidence. Historical diagnosis is forbidden. Relevance gates optimize review precision and do not imply evidentiary quality.",
   "query_stats": {
@@ -16,8 +16,8 @@
     },
     "neurodiversity_religion": {
       "query": "((autism[Title/Abstract]) OR (autistic[Title/Abstract]) OR (ADHD[Title/Abstract]) OR (neurodiversity[Title/Abstract]) OR (neurodivergent[Title/Abstract])) AND ((religion[Title/Abstract]) OR (religiosity[Title/Abstract]) OR (religious[Title/Abstract]) OR (spirituality[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (faith[Title/Abstract]))",
-      "pmids_returned": 7,
-      "title_relevant": 3
+      "pmids_returned": 9,
+      "title_relevant": 2
     },
     "sleep_visions": {
       "query": "((\"sleep paralysis\"[Title/Abstract]) OR (hypnagog*[Title/Abstract]) OR (hypnopomp*[Title/Abstract]) OR (\"dream incubation\"[Title/Abstract])) AND ((religion[Title/Abstract]) OR (religious[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (supernatural[Title/Abstract]) OR (spirit[Title/Abstract]) OR (demon[Title/Abstract]) OR (witch*[Title/Abstract]))",
@@ -36,8 +36,8 @@
     },
     "psychedelic_ritual": {
       "query": "((psychedelic[Title/Abstract]) OR (psilocybin[Title/Abstract]) OR (ayahuasca[Title/Abstract]) OR (entheogen*[Title/Abstract]) OR (hallucinogen*[Title/Abstract])) AND ((ritual[Title/Abstract]) OR (ceremony[Title/Abstract]) OR (religion[Title/Abstract]) OR (religious[Title/Abstract]) OR (spiritual[Title/Abstract]) OR (mystical[Title/Abstract]))",
-      "pmids_returned": 18,
-      "title_relevant": 4
+      "pmids_returned": 19,
+      "title_relevant": 5
     }
   },
   "records": [
@@ -230,26 +230,25 @@
       ]
     },
     {
-      "pmid": "43031622",
+      "pmid": "43264088",
       "queries": [
-        "neurodiversity_religion"
+        "psychedelic_ritual"
       ],
       "status": "CANDIDATE_UNREVIEWED",
       "source_family": "PUBMED",
       "candidate_only": true,
       "relevance_gate": "TITLE_TWO_GROUP_MATCH",
-      "title": "Traditional and religious treatments administered to children with autism spectrum disorder in South Africa: a qualitative study of practices, composition and risk.",
+      "title": "How adults of Chinese heritage interpret and reconsider their experiences of ayahuasca ceremonies.",
       "pubdate": "2026",
-      "source": "Front Neurol",
+      "source": "Front Psychol",
       "authors": [
-        "Simelane A",
-        "Mapaling C"
+        "Lin Z"
       ],
       "articleids": {
-        "pubmed": "43031622",
-        "pmc": "PMC13759395",
-        "pmcid": "pmc-id: PMC13759395;",
-        "doi": "10.3389/fneur.2026.1946904"
+        "pubmed": "43264088",
+        "pmc": "PMC13927079",
+        "pmcid": "pmc-id: PMC13927079;",
+        "doi": "10.3389/fpsyg.2026.2022990"
       },
       "pubtypes": [
         "Journal Article"
@@ -259,8 +258,8 @@
   "counts": {
     "unique_candidates": 7,
     "query_count": 7,
-    "retrieved_before_title_gate": 30,
-    "rejected_by_title_gate": 23,
+    "retrieved_before_title_gate": 33,
+    "rejected_by_title_gate": 26,
     "summary_batches": 1
   }
 }

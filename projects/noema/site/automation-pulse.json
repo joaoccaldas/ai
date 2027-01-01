@@ -1,17 +1,17 @@
 {
   "report_id": "NOEMA-AUTOMATION-PULSE-V1",
-  "generated_at": "2026-12-29T04:55:36.048250+00:00",
+  "generated_at": "2027-01-01T13:14:10.191810+00:00",
   "registry_id": "NOEMA-AUTOMATION-REGISTRY-V2",
   "registry_version": "2.0.0",
   "status": "OBSERVABILITY_ONLY",
   "principle": "Automation output is research workflow state, not evidence. Promotion still requires explicit review gates.",
   "totals_recent": {
-    "runs": 261,
-    "new_candidates": 2043,
+    "runs": 268,
+    "new_candidates": 1565,
     "contradictions": 0,
     "dating_revisions": 0,
     "hypotheses_revisited": 0,
-    "review_items_created": 339,
+    "review_items_created": 355,
     "errors": 0
   },
   "latest_by_task": [
@@ -51,19 +51,19 @@
     },
     {
       "task_type": "GITHUB_DISCOVERY",
-      "run_id": "github-discovery-52223546126",
+      "run_id": "github-discovery-53140171252",
       "status": "COMPLETED",
-      "completed_at": "2026-12-28T04:22:17.545205+00:00",
+      "completed_at": "2027-01-01T12:44:13.471466+00:00",
       "max_epistemic_stage": null,
-      "summary": "Crossref discovery produced 95 unreviewed candidates and 30 priority items.",
+      "summary": "Crossref discovery produced 102 unreviewed candidates and 30 priority items.",
       "errors": [],
       "research_note": null
     },
     {
       "task_type": "PUBMED_DISCOVERY",
-      "run_id": "pubmed-discovery-52452387240",
+      "run_id": "pubmed-discovery-53143504538",
       "status": "COMPLETED_CANDIDATES_ONLY",
-      "completed_at": "2026-12-29T04:55:35.994928+00:00",
+      "completed_at": "2027-01-01T13:14:10.135701+00:00",
       "max_epistemic_stage": null,
       "summary": "PubMed biomedical/cognition discovery produced candidate-only records; no evidence, diagnosis or relationship was promoted.",
       "errors": [],
@@ -91,19 +91,19 @@
     },
     {
       "task_type": "MEDIA_DISCOVERY",
-      "run_id": "media-discovery-51269479426",
+      "run_id": "media-discovery-52697689909",
       "status": "COMPLETED_PENDING_REVIEW",
-      "completed_at": "2026-12-23T06:48:55.215701+00:00",
+      "completed_at": "2026-12-30T06:49:11.546720+00:00",
       "max_epistemic_stage": null,
-      "summary": "Discovered 12 Wikimedia Commons media candidates across 11 entities; none are public until identity and rights are approved.",
+      "summary": "Discovered 15 Wikimedia Commons media candidates across 11 entities; none are public until identity and rights are approved.",
       "errors": [],
       "research_note": null
     },
     {
       "task_type": "MUSEUM_MEDIA_DISCOVERY",
-      "run_id": "museum-media-51275252569",
+      "run_id": "museum-media-52702292037",
       "status": "COMPLETED_REFERENCE_ONLY",
-      "completed_at": "2026-12-23T07:23:05.788065+00:00",
+      "completed_at": "2026-12-30T07:22:27.256312+00:00",
       "max_epistemic_stage": null,
       "summary": "Published 15 provider-asserted public-domain museum reference images. These remain non-evidentiary visual context.",
       "errors": [],
@@ -123,10 +123,10 @@
       "next_stage": "DAILY_INGEST",
       "expected_interval_hours": 26.0,
       "health": "HEALTHY",
-      "last_run_id": "github-discovery-52223546126",
+      "last_run_id": "github-discovery-53140171252",
       "last_status": "COMPLETED",
-      "last_completed_at": "2026-12-28T04:22:17.545205+00:00",
-      "age_hours": 24.56,
+      "last_completed_at": "2027-01-01T12:44:13.471466+00:00",
+      "age_hours": 0.5,
       "clock_skew_detected": false,
       "writes": [
         "Actions artifact: noema-crossref-candidates",
@@ -145,9 +145,9 @@
       "next_stage": "HUMAN_REVIEW",
       "expected_interval_hours": 96.0,
       "health": "HEALTHY",
-      "last_run_id": "pubmed-discovery-52452387240",
+      "last_run_id": "pubmed-discovery-53143504538",
       "last_status": "COMPLETED_CANDIDATES_ONLY",
-      "last_completed_at": "2026-12-29T04:55:35.994928+00:00",
+      "last_completed_at": "2027-01-01T13:14:10.135701+00:00",
       "age_hours": 0.0,
       "clock_skew_detected": false,
       "writes": [
@@ -171,7 +171,7 @@
       "last_run_id": "chatgpt-daily-2026-09-16",
       "last_status": "COMPLETED_WITH_LIMITATION",
       "last_completed_at": "2026-09-16T06:23:06+00:00",
-      "age_hours": 2494.54,
+      "age_hours": 2574.85,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/data/candidates/daily/YYYY-MM-DD.json",
@@ -193,7 +193,7 @@
       "last_run_id": "dplace-benchmark-52234307564",
       "last_status": "COMPLETED",
       "last_completed_at": "2026-12-28T05:47:44.061476+00:00",
-      "age_hours": 23.13,
+      "age_hours": 103.44,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/site/societies.json",
@@ -215,7 +215,7 @@
       "last_run_id": "religion-federation-52231372022",
       "last_status": "COMPLETED",
       "last_completed_at": "2026-12-28T05:25:51.375615+00:00",
-      "age_hours": 23.5,
+      "age_hours": 103.81,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/site/religion-decomposition.json",
@@ -244,7 +244,7 @@
       "last_run_id": "chatgpt-weekly-2026-09-13",
       "last_status": "COMPLETED_WITH_REVISION_CANDIDATES_NO_PROMOTION",
       "last_completed_at": "2026-09-13T06:47:43Z",
-      "age_hours": 2566.13,
+      "age_hours": 2646.44,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/research/reanalysis/YYYY-MM-DD-weekly-reanalysis.md",
@@ -266,7 +266,7 @@
       "last_run_id": "chatgpt-monthly-2026-09-01",
       "last_status": "COMPLETED",
       "last_completed_at": "2026-09-01T06:25:10+00:00",
-      "age_hours": 2854.51,
+      "age_hours": 2934.82,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/data/candidates/monthly/YYYY-MM-DD.json",
@@ -286,10 +286,10 @@
       "next_stage": "IDENTITY_AND_RIGHTS_REVIEW",
       "expected_interval_hours": 190.0,
       "health": "HEALTHY",
-      "last_run_id": "media-discovery-51269479426",
+      "last_run_id": "media-discovery-52697689909",
       "last_status": "COMPLETED_PENDING_REVIEW",
-      "last_completed_at": "2026-12-23T06:48:55.215701+00:00",
-      "age_hours": 142.11,
+      "last_completed_at": "2026-12-30T06:49:11.546720+00:00",
+      "age_hours": 54.42,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/data/candidates/wikimedia-media-candidates.json",
@@ -308,10 +308,10 @@
       "next_stage": "IDENTITY_AND_RIGHTS_REVIEW",
       "expected_interval_hours": 190.0,
       "health": "HEALTHY",
-      "last_run_id": "museum-media-51275252569",
+      "last_run_id": "museum-media-52702292037",
       "last_status": "COMPLETED_REFERENCE_ONLY",
-      "last_completed_at": "2026-12-23T07:23:05.788065+00:00",
-      "age_hours": 141.54,
+      "last_completed_at": "2026-12-30T07:22:27.256312+00:00",
+      "age_hours": 53.86,
       "clock_skew_detected": false,
       "writes": [
         "projects/noema/site/museum-reference-media.json",
@@ -323,6 +323,237 @@
     "clock_skew": []
   },
   "recent_runs": [
+    {
+      "run_id": "pubmed-discovery-53143504538",
+      "task_type": "PUBMED_DISCOVERY",
+      "status": "COMPLETED_CANDIDATES_ONLY",
+      "started_at": "2027-01-01T13:14:10.135701+00:00",
+      "completed_at": "2027-01-01T13:14:10.135701+00:00",
+      "input_refs": [
+        "NCBI PubMed E-utilities",
+        "projects/noema/scripts/discover_pubmed.py"
+      ],
+      "artifact_digests": {
+        "pubmed-latest.json": "sha256:3ccf7be6b19bc77616b87989ca145fb5d0f38821cdc61c56df6ede09e35c5924"
+      },
+      "sources_examined": 7,
+      "new_candidates": 7,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 7,
+      "max_epistemic_stage": null,
+      "errors": [],
+      "summary": "PubMed biomedical/cognition discovery produced candidate-only records; no evidence, diagnosis or relationship was promoted.",
+      "research_note": "projects/noema/data/candidates/pubmed-latest.json",
+      "code_commit": "472bc1cbf907623765d56695d91b034c44d052bb",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false,
+        "historical_diagnosis_from_resemblance": false
+      }
+    },
+    {
+      "run_id": "github-discovery-53140171252",
+      "task_type": "GITHUB_DISCOVERY",
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T12:44:13.471466+00:00",
+      "completed_at": "2027-01-01T12:44:13.471466+00:00",
+      "input_refs": [
+        ".github/workflows/noema-discovery.yml"
+      ],
+      "artifact_digests": {
+        "noema-crossref-candidates": "sha256:0bf04067977dd03417f66ddcdaceabf6e739c14e2f3a36c19995a29c2893be6d"
+      },
+      "sources_examined": 0,
+      "new_candidates": 102,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 30,
+      "errors": [],
+      "summary": "Crossref discovery produced 102 unreviewed candidates and 30 priority items.",
+      "code_commit": "b3d246fe0daa956cec73390f93517e32f433b47c",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
+    {
+      "run_id": "github-discovery-52962654449",
+      "task_type": "GITHUB_DISCOVERY",
+      "status": "COMPLETED",
+      "started_at": "2026-12-31T12:14:51.935083+00:00",
+      "completed_at": "2026-12-31T12:14:51.935083+00:00",
+      "input_refs": [
+        ".github/workflows/noema-discovery.yml"
+      ],
+      "artifact_digests": {
+        "noema-crossref-candidates": "sha256:7e63af1fdc8c7f24adbcd6af64f37d1dbc3198c30702e058d1933a6872eaf3f1"
+      },
+      "sources_examined": 0,
+      "new_candidates": 92,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 30,
+      "errors": [],
+      "summary": "Crossref discovery produced 92 unreviewed candidates and 30 priority items.",
+      "code_commit": "edee81dd48fd236b5779cf11570f31968150472c",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
+    {
+      "run_id": "github-discovery-52743723702",
+      "task_type": "GITHUB_DISCOVERY",
+      "status": "COMPLETED",
+      "started_at": "2026-12-30T11:50:27.468811+00:00",
+      "completed_at": "2026-12-30T11:50:27.468811+00:00",
+      "input_refs": [
+        ".github/workflows/noema-discovery.yml"
+      ],
+      "artifact_digests": {
+        "noema-crossref-candidates": "sha256:68f0de0f554b0c457d8ce5f02b105543aeedf0a5fec66ca5f2fe408ad6aa6e4e"
+      },
+      "sources_examined": 0,
+      "new_candidates": 95,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 30,
+      "errors": [],
+      "summary": "Crossref discovery produced 95 unreviewed candidates and 30 priority items.",
+      "code_commit": "e5b2cc0770bbb3467a3f31437282eaf695b3ce89",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
+    {
+      "run_id": "museum-media-52702292037",
+      "task_type": "MUSEUM_MEDIA_DISCOVERY",
+      "status": "COMPLETED_REFERENCE_ONLY",
+      "started_at": "2026-12-30T07:22:27.256312+00:00",
+      "completed_at": "2026-12-30T07:22:27.256312+00:00",
+      "input_refs": [
+        "Art Institute of Chicago Open Access API",
+        "Cleveland Museum of Art Open Access API",
+        "projects/noema/data/reference/belief-catalog-v1.json"
+      ],
+      "artifact_digests": {
+        "museum-reference-media": "sha256:04297fcbb3c00d43d34d7fa964b07ba0efe9dfdeac00daeb8aa88bdf3b72237b"
+      },
+      "sources_examined": 22,
+      "new_candidates": 15,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 0,
+      "errors": [],
+      "summary": "Published 15 provider-asserted public-domain museum reference images. These remain non-evidentiary visual context.",
+      "code_commit": "d04b8a3b6e3131b3c9a089739a9c43326be000e2",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
+    {
+      "run_id": "media-discovery-52697689909",
+      "task_type": "MEDIA_DISCOVERY",
+      "status": "COMPLETED_PENDING_REVIEW",
+      "started_at": "2026-12-30T06:49:11.546720+00:00",
+      "completed_at": "2026-12-30T06:49:11.546720+00:00",
+      "input_refs": [
+        "Wikimedia Commons",
+        "projects/noema/data/reference/belief-catalog-v1.json"
+      ],
+      "artifact_digests": {
+        "wikimedia-media-candidates": "sha256:2c1953f8909bc64dda38e2e3af7929523b7f48cd72eea7627824310b36320ff3"
+      },
+      "sources_examined": 11,
+      "new_candidates": 15,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 15,
+      "errors": [],
+      "summary": "Discovered 15 Wikimedia Commons media candidates across 11 entities; none are public until identity and rights are approved.",
+      "code_commit": "10dc84c462d3f85bcc06e5e7c6b3eeee038ef509",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
+    {
+      "run_id": "github-discovery-52520154306",
+      "task_type": "GITHUB_DISCOVERY",
+      "status": "COMPLETED",
+      "started_at": "2026-12-29T12:27:03.803149+00:00",
+      "completed_at": "2026-12-29T12:27:03.803149+00:00",
+      "input_refs": [
+        ".github/workflows/noema-discovery.yml"
+      ],
+      "artifact_digests": {
+        "noema-crossref-candidates": "sha256:e098c4e3a17fd79770da7c949374abb736dcb8af7c371bca7c91978981254989"
+      },
+      "sources_examined": 0,
+      "new_candidates": 96,
+      "candidate_updates": 0,
+      "contradictions": 0,
+      "dating_revisions": 0,
+      "relationships_generated": 0,
+      "hypotheses_revisited": 0,
+      "hypotheses_promoted": 0,
+      "confidence_or_scope_changes": 0,
+      "review_items_created": 30,
+      "errors": [],
+      "summary": "Crossref discovery produced 96 unreviewed candidates and 30 priority items.",
+      "code_commit": "1e1f45e90f72afc7341aadaafe23e670c518e3d8",
+      "epistemic_guards": {
+        "model_output_is_evidence": false,
+        "unknown_is_absent": false,
+        "similarity_implies_descent": false,
+        "automatic_claim_promotion": false
+      }
+    },
     {
       "run_id": "pubmed-discovery-52452387240",
       "task_type": "PUBMED_DISCOVERY",
@@ -745,233 +976,6 @@
       "summary": "PubMed biomedical/cognition discovery produced candidate-only records; no evidence, diagnosis or relationship was promoted.",
       "research_note": "projects/noema/data/candidates/pubmed-latest.json",
       "code_commit": "992deb6fa14301a92922ccd06ee428c6a51105ae",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false,
-        "historical_diagnosis_from_resemblance": false
-      }
-    },
-    {
-      "run_id": "github-discovery-50970914689",
-      "task_type": "GITHUB_DISCOVERY",
-      "status": "COMPLETED",
-      "started_at": "2026-12-22T04:20:19.850909+00:00",
-      "completed_at": "2026-12-22T04:20:19.850909+00:00",
-      "input_refs": [
-        ".github/workflows/noema-discovery.yml"
-      ],
-      "artifact_digests": {
-        "noema-crossref-candidates": "sha256:9d0313e18c49a1cabeea112d3ad1717b28eb37843fe990b209b1611de6463c70"
-      },
-      "sources_examined": 0,
-      "new_candidates": 93,
-      "candidate_updates": 0,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 30,
-      "errors": [],
-      "summary": "Crossref discovery produced 93 unreviewed candidates and 30 priority items.",
-      "code_commit": "44aba80c57fb73557ee572f43555cb283ca13b1e",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "dplace-benchmark-50737890736",
-      "task_type": "DPLACE_BENCHMARK",
-      "status": "COMPLETED",
-      "started_at": "2026-12-21T05:47:36.635560+00:00",
-      "completed_at": "2026-12-21T05:47:36.635560+00:00",
-      "input_refs": [
-        "https://raw.githubusercontent.com/D-PLACE/dplace-cldf/master/cldf/societies.csv"
-      ],
-      "artifact_digests": {
-        "noema-dplace-benchmark-100": "sha256:83ff1ed66402b284d0cf2cd3ff4433ea0e632be0cfb64819143345f803ffeeb2"
-      },
-      "sources_examined": 1,
-      "new_candidates": 0,
-      "candidate_updates": 1,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 0,
-      "errors": [],
-      "summary": "Rebuilt deterministic D-PLACE benchmark with 100 societies; focal years remain observation metadata, never origin dates.",
-      "code_commit": "f3d7ca7a96f050bc79ad48bf9664e8d85b087b63",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "religion-federation-50735024230",
-      "task_type": "RELIGION_FEDERATION",
-      "status": "COMPLETED",
-      "started_at": "2026-12-21T05:25:36.927817+00:00",
-      "completed_at": "2026-12-21T05:25:36.927817+00:00",
-      "input_refs": [
-        "Pulotu",
-        "DRH/SCCSR",
-        "D-PLACE audit"
-      ],
-      "sources_examined": 3,
-      "new_candidates": 526,
-      "candidate_updates": 24452,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 62,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 0,
-      "errors": [],
-      "summary": "Federation refreshed 1063 comparable profiles and 24452 accepted assertions; pattern outputs remain descriptive candidates.",
-      "code_commit": "c8326c2ffa39c3faa9d58260a2b0a42cf11d6802",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "github-discovery-50727309691",
-      "task_type": "GITHUB_DISCOVERY",
-      "status": "COMPLETED",
-      "started_at": "2026-12-21T04:20:40.869530+00:00",
-      "completed_at": "2026-12-21T04:20:40.869530+00:00",
-      "input_refs": [
-        ".github/workflows/noema-discovery.yml"
-      ],
-      "artifact_digests": {
-        "noema-crossref-candidates": "sha256:9ceed19d6f35b307f5d3e048b8417484b146831acc9922dfebebf2484e89a2e6"
-      },
-      "sources_examined": 0,
-      "new_candidates": 92,
-      "candidate_updates": 0,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 30,
-      "errors": [],
-      "summary": "Crossref discovery produced 92 unreviewed candidates and 30 priority items.",
-      "code_commit": "ac5b4d9633be87ee3e91724fbb3f82d6963985e9",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "github-discovery-50579993888",
-      "task_type": "GITHUB_DISCOVERY",
-      "status": "COMPLETED",
-      "started_at": "2026-12-20T04:18:08.037857+00:00",
-      "completed_at": "2026-12-20T04:18:08.037857+00:00",
-      "input_refs": [
-        ".github/workflows/noema-discovery.yml"
-      ],
-      "artifact_digests": {
-        "noema-crossref-candidates": "sha256:e84cb1b3270af9fe5f0fe3d8cb5e98b281bcad64bc927ba31bafb7bc6a340fd4"
-      },
-      "sources_examined": 0,
-      "new_candidates": 92,
-      "candidate_updates": 0,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 30,
-      "errors": [],
-      "summary": "Crossref discovery produced 92 unreviewed candidates and 30 priority items.",
-      "code_commit": "d96c9a927e8809172712634477de798c50e88199",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "github-discovery-50442487648",
-      "task_type": "GITHUB_DISCOVERY",
-      "status": "COMPLETED",
-      "started_at": "2026-12-19T04:18:54.691073+00:00",
-      "completed_at": "2026-12-19T04:18:54.691073+00:00",
-      "input_refs": [
-        ".github/workflows/noema-discovery.yml"
-      ],
-      "artifact_digests": {
-        "noema-crossref-candidates": "sha256:574e41e630f985c82202152c2c18d0a05b3b8702691599331857cdcc1b5b9c34"
-      },
-      "sources_examined": 0,
-      "new_candidates": 91,
-      "candidate_updates": 0,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 30,
-      "errors": [],
-      "summary": "Crossref discovery produced 91 unreviewed candidates and 30 priority items.",
-      "code_commit": "3fedf93ef0341faddd48d1d4d1287fd58a920327",
-      "epistemic_guards": {
-        "model_output_is_evidence": false,
-        "unknown_is_absent": false,
-        "similarity_implies_descent": false,
-        "automatic_claim_promotion": false
-      }
-    },
-    {
-      "run_id": "pubmed-discovery-50227528395",
-      "task_type": "PUBMED_DISCOVERY",
-      "status": "COMPLETED_CANDIDATES_ONLY",
-      "started_at": "2026-12-18T04:49:40.539314+00:00",
-      "completed_at": "2026-12-18T04:49:40.539314+00:00",
-      "input_refs": [
-        "NCBI PubMed E-utilities",
-        "projects/noema/scripts/discover_pubmed.py"
-      ],
-      "artifact_digests": {
-        "pubmed-latest.json": "sha256:4828158bacaf5a030ad51effc7f552bd0f82a0ee41417fc786c12c2f93741f7f"
-      },
-      "sources_examined": 6,
-      "new_candidates": 6,
-      "candidate_updates": 0,
-      "contradictions": 0,
-      "dating_revisions": 0,
-      "relationships_generated": 0,
-      "hypotheses_revisited": 0,
-      "hypotheses_promoted": 0,
-      "confidence_or_scope_changes": 0,
-      "review_items_created": 6,
-      "max_epistemic_stage": null,
-      "errors": [],
-      "summary": "PubMed biomedical/cognition discovery produced candidate-only records; no evidence, diagnosis or relationship was promoted.",
-      "research_note": "projects/noema/data/candidates/pubmed-latest.json",
-      "code_commit": "34e32648bb802cfe4f971a3d2385c6483acc5240",
       "epistemic_guards": {
         "model_output_is_evidence": false,
         "unknown_is_absent": false,
