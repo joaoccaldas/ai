@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="a"><stop stop-color="#F0D8AF"/><stop offset=".55" stop-color="#A088F4"/><stop offset="1" stop-color="#5545ED"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="#F7F8F5"/><path d="M6 37C15 37 16 19 26 19S38 45 46 45s9-12 13-12" stroke="url(#a)" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B64BE"/>
+      <stop offset="0.58" stop-color="#0D1B3E"/>
+      <stop offset="1" stop-color="#06122B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g transform="translate(39.20 51.20) scale(0.8)">
+    <path fill="#EFF5FC" fill-rule="evenodd" d="M140 64H292C376 64 426 108 426 172C426 210 408 236 380 250C420 266 446 302 446 346C446 412 394 448 310 448H140A44 44 0 0 1 96 404V108A44 44 0 0 1 140 64ZM180 130H286C322 130 338 142 338 161S322 192 286 192H180ZM170 384C222 374 222 236 306 236C350 236 374 266 364 300C352 276 320 278 313 306C307 336 332 358 374 362C358 382 334 388 300 388H176Z"/>
+  </g>
+</svg>
