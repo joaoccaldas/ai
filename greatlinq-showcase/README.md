@@ -1,6 +1,6 @@
-# ond.ai Spatial Studio — Greatlinq demo
+# beaviesAI Spatial Studio — Greatlinq demo
 
-The public page at [joaoccaldas.github.io/ai/greatlinq-showcase](https://joaoccaldas.github.io/ai/greatlinq-showcase/) is the ond.ai Greatlinq Demo.app site: the chaptered studio (Enter, Live, Featured, Worlds, Concepts, Objects, About, Next) plus the flagship, lantern, and hybrid pieces under `v2/`.
+The public page at [joaoccaldas.github.io/ai/greatlinq-showcase](https://joaoccaldas.github.io/ai/greatlinq-showcase/) is the beaviesAI Greatlinq Demo.app site: the chaptered studio (Enter, Live, Featured, Worlds, Concepts, Objects, About, Next) plus the flagship, lantern, and hybrid pieces under `v2/`.
 
 About João is `profile.json`, copied unchanged from the Mac demo (name, long bio, career, portraits).
 

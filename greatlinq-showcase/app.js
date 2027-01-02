@@ -1,4 +1,4 @@
-// ond.ai Spatial Studio — flagship portfolio (chaptered, deduped).
+// beaviesAI Spatial Studio — flagship portfolio (chaptered, deduped).
 import { isKona, unlockKona, KONA_ORIGIN, UNLOCK_PAGE } from './kona-unlock.js';
 const $ = id => document.getElementById(id);
 const store = {
@@ -1030,7 +1030,7 @@ if (again) again.onclick = () => {
 if (!location.hash) {
   try { history.replaceState(null, '', '#enter'); } catch (_) {}
 }
-document.title = `ond.ai · Spatial Studio · ${worldItems().length} worlds · ${conceptItems().length} concepts`;
+document.title = `beaviesAI · Spatial Studio · ${worldItems().length} worlds · ${conceptItems().length} concepts`;
 
 
 

@@ -90,4 +90,4 @@ const navLinks = [...document.querySelectorAll('.ab-nav a')];
 const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });
 secs.forEach(s => spy.observe(s));
-document.title = `${p.name} · About · ond.ai Spatial Studio`;
+document.title = `${p.name} · About · beaviesAI Spatial Studio`;
