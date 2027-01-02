@@ -88,6 +88,7 @@ def main():
         report.append(("01_initial_replay_workspace", "Initial Replay Workspace & 2D Elevation Contour", page.locator("#routeTitle").inner_text()))
 
         # 2. Test Interactive Tutorials & Academy Mode + Step 01..08
+        page.click("#labToggleBtn")
         page.click('[data-mode="tutorials"]')
         page.wait_for_timeout(250)
         assert page.locator("#tutorialsPanel").is_visible()

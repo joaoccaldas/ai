@@ -296,29 +296,21 @@ canvas#scene:active {
   box-shadow: 0 0 10px var(--ghost);
 }
 
-/* LAYER 1: SINGLE CONTEXTUAL FLOATING HUD (MAX 340PX) */
+/* LAYER 1: ONE SIMPLE STORY CARD (MAX 285PX) */
 .causal-hud {
   position: absolute;
   top: 78px;
   left: 16px;
   z-index: 15;
-  width: min(336px, calc(100vw - 32px));
-  max-width: 340px;
+  width: min(285px, calc(100vw - 32px));
+  max-width: 290px;
   background: var(--glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-hairline);
   border-radius: 18px;
-  padding: 14px 16px;
+  padding: 13px 15px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-}
-
-.hud-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
 }
 
 .causal-kicker, .section-kicker {
@@ -329,33 +321,28 @@ canvas#scene:active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.hud-mode-tag {
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  color: var(--dim);
+  margin-bottom: 5px;
 }
 
 .causal-hud > strong {
   display: block;
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 680;
   color: #f6ffec;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .causal-hud > small {
   display: block;
   font-size: 11.5px;
   color: #c2d2d4;
-  line-height: 1.42;
-  margin-bottom: 12px;
+  line-height: 1.4;
+  margin-bottom: 11px;
 }
 
 .hud-metrics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   padding-top: 10px;
   border-top: 1px solid var(--border-hairline);
@@ -386,41 +373,36 @@ canvas#scene:active {
   margin-top: 2px;
 }
 
-.hud-status-row {
-  margin-top: 8px;
-  font-size: 10px;
+.sr-status {
+  display: block;
+  font-size: 9.5px;
   color: var(--dim);
+  margin-top: 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  opacity: 0.78;
 }
 #sourceState.error {
   color: #ff9e8a;
+  opacity: 1;
 }
 
-/* FLOATING 3D CAMERA PILLS (TOP RIGHT) */
-.viewbtns {
-  position: absolute;
-  top: 78px;
-  right: 16px;
-  z-index: 15;
-  display: flex;
+.drawer-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+  margin-top: 8px;
 }
-
-.viewbtns button {
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.drawer-pills button {
+  padding: 7px 8px;
+  border-radius: 8px;
   border: 1px solid var(--border-hairline);
-  color: var(--text);
   font-size: 11px;
   font-weight: 600;
-  padding: 7px 11px;
-  border-radius: 11px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  text-align: center;
 }
-.viewbtns button[aria-pressed="true"] {
+.drawer-pills button[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
   background: rgba(219, 250, 148, 0.14);
@@ -642,12 +624,7 @@ canvas#scene:active {
 }
 
 #scrub {
-  width: 100%;
-  height: 12px;
-  margin: 4px 0 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-  display: block;
+  display: none;
 }
 
 .speedBtn {

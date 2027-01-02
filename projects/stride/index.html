@@ -4,63 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#071117">
-  <meta name="description" content="STRIDE · Private 3D Course Sculpture & Causal Moment Engine.">
-  <title>STRIDE · 3D Athlete Worlds</title>
+  <meta name="description" content="STRIDE · Drop a workout. Watch it in 3D. Tap the moments that mattered.">
+  <title>STRIDE · 3D Workout Replay</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#mainWorkspace">Skip to 3D stage</a>
+  <a class="skip-link" href="#mainWorkspace">Skip to 3D map</a>
 
   <div class="spatial-shell" id="mainWorkspace" tabindex="-1">
-    <!-- LAYER 0: FULL-BLEED 3D COURSE SCULPTURE STAGE -->
+    <!-- LAYER 0: FULL-BLEED 3D ROUTE -->
     <div class="canvas-wrap" id="sceneContainer">
-      <canvas id="scene" tabindex="0" aria-label="Interactive 3D course sculpture. Drag or use Arrow keys to orbit, plus or minus to zoom, Space to play or pause." role="application"></canvas>
+      <canvas id="scene" tabindex="0" aria-label="3D workout route. Drag to rotate, scroll to zoom, Space to play or pause." role="application"></canvas>
     </div>
 
-    <!-- LAYER 0: FLOATING TOP GLASS BAR -->
+    <!-- LAYER 0: MINIMAL TOP BAR (BRAND · 3 WORLDS · OPEN · SHARE · MORE) -->
     <header class="masthead">
       <div class="brand">
         <span class="brandmark" aria-hidden="true">S<span class="marktail">/</span></span>
         <div class="brand-copy">
           <strong>STRIDE</strong>
-          <h1 id="routeTitle">Fictional training route <span class="demoTag">SAMPLE</span></h1>
+          <h1 id="routeTitle">Coastal Loop <span class="demoTag">SAMPLE</span></h1>
         </div>
       </div>
 
-      <nav class="modenav" aria-label="Experience mode">
-        <button type="button" class="modebtn active" data-mode="replay" aria-pressed="true">Replay</button>
-        <button type="button" class="modebtn" data-mode="cinema" aria-pressed="false">Cinema</button>
-        <button type="button" class="modebtn" data-mode="compare" aria-pressed="false">Compare</button>
-        <button type="button" class="modebtn" data-mode="worlds" aria-pressed="false">Worlds &amp; Reuse</button>
-        <button type="button" class="modebtn" data-mode="tutorials" aria-pressed="false">Tutorials</button>
-      </nav>
-
-      <div class="world-pills" role="group" aria-label="3D World Preset">
-        <button class="theme active" data-theme="volcanic" type="button" title="Lava Coast (Kona)"><span class="theme-swatch lava"></span><span>Kona</span></button>
-        <button class="theme" data-theme="canyon" type="button" title="Red Canyon (St. George)"><span class="theme-swatch rust"></span><span>St. George</span></button>
-        <button class="theme" data-theme="alpine" type="button" title="Alpine Morning (Nice)"><span class="theme-swatch pine"></span><span>Nice</span></button>
+      <div class="world-pills" role="group" aria-label="3D World">
+        <button class="theme active" data-theme="volcanic" type="button"><span class="theme-swatch lava"></span><span>Kona</span></button>
+        <button class="theme" data-theme="canyon" type="button"><span class="theme-swatch rust"></span><span>Canyon</span></button>
+        <button class="theme" data-theme="alpine" type="button"><span class="theme-swatch pine"></span><span>Alpine</span></button>
       </div>
 
       <div class="top-actions">
-        <label for="activityFile" class="glass-pill action-pill" id="uploadZone" title="Import GPX, TCX, FIT, or .stride.json (local in memory)">
-          <span>↗ Import</span>
+        <label for="activityFile" class="glass-pill action-pill" id="uploadZone">
+          <span>+ Open Workout</span>
           <input type="file" id="activityFile" accept=".gpx,.tcx,.fit,.json,application/gpx+xml,application/json,application/octet-stream">
         </label>
-        <button type="button" class="glass-pill" id="ghostSampleBtn" title="Race synchronized Ghost effort (+18s sample)">⇄ Ghost</button>
-        <button type="button" class="glass-pill" id="shareBtn" title="Export 700 m privacy-trimmed PNG">↗ Share PNG</button>
-        <button type="button" class="glass-pill" id="bundleBtn" title="Export redacted .stride.json story bundle">⇩ Bundle</button>
-        <button type="button" class="glass-pill drawer-toggle" id="labToggleBtn" aria-expanded="false" aria-controls="labDrawer">⚙ Lab &amp; Garage</button>
+        <button type="button" class="glass-pill" id="shareBtn" title="Save privacy-trimmed image">Share PNG</button>
+        <button type="button" class="glass-pill drawer-toggle" id="labToggleBtn" aria-expanded="false" aria-controls="labDrawer">More ⋯</button>
       </div>
     </header>
 
-    <!-- LAYER 1: SINGLE CONTEXTUAL FLOATING HUD (MAX 340PX) -->
+    <!-- LAYER 1: ONE SIMPLE STORY CARD (ZERO DUPLICATE NUMBERS) -->
     <aside class="causal-hud" id="causalHud" aria-live="polite">
-      <div class="hud-top">
-        <span class="causal-kicker" id="causalHudKicker"><span class="live-dot"></span> <span id="worldLabel">VOLCANIC COAST</span></span>
-        <span class="hud-mode-tag" id="modeBadge">3D SCULPTURE</span>
-      </div>
-      <strong id="causalHudTitle">Km 1 · Ready to Replay</strong>
-      <small id="causalHudWhy">Click any Moment pill below or scrub the elevation profile to fly into that kilometer.</small>
+      <span class="causal-kicker" id="causalHudKicker"><span class="live-dot"></span> <span id="worldLabel">VOLCANIC COAST</span></span>
+      <strong id="causalHudTitle">Fastest Km · 3:51</strong>
+      <small id="causalHudWhy">Tap any moment below to fly there in 3D.</small>
 
       <div class="hud-metrics">
         <div class="hud-metric">
@@ -73,27 +60,13 @@
         </div>
         <div class="hud-metric">
           <strong id="liveHR">—</strong>
-          <span>HEART RATE</span>
-        </div>
-        <div class="hud-metric">
-          <strong id="distanceStat">—</strong>
-          <span>COURSE</span>
+          <span>HR</span>
         </div>
       </div>
-
-      <div class="hud-status-row">
-        <span id="sourceState" role="status">Fictional sample data. No personal information loaded.</span>
-      </div>
+      <span id="sourceState" class="sr-status" role="status">Fictional sample data. No personal information loaded.</span>
     </aside>
 
-    <!-- FLOATING CAMERA CONTROLS (TOP RIGHT) -->
-    <div class="viewbtns" role="group" aria-label="3D Camera Controls">
-      <button id="cinemaBtn" type="button" aria-pressed="false" title="Toggle autonomous drone camera">◈ <span>Cinema</span></button>
-      <button id="followBtn" type="button" aria-pressed="false" title="Follow rider">◎ <span>Follow</span></button>
-      <button id="viewReset" type="button" title="Reset 3D camera">↺ <span>Reset</span></button>
-    </div>
-
-    <!-- GUIDED TOUR BANNER (FLOATING TOP-CENTER WHEN TUTORIAL ACTIVE) -->
+    <!-- GUIDED TOUR BANNER (HIDDEN UNLESS TOUR STARTED) -->
     <div id="tourBanner" class="tour-banner" hidden>
       <div class="tour-head">
         <span class="tour-step-badge" id="tourStepBadge">TUTORIAL 01 / 08</span>
@@ -105,18 +78,17 @@
         </div>
       </div>
       <p id="tourBody">Import a GPX, TCX, FIT, or .stride.json file directly in memory.</p>
-      <small id="tourRule">Rule: Zero network upload · FIT CRC-16 verified</small>
+      <small id="tourRule">Zero cloud upload</small>
     </div>
 
-    <!-- LAYER 0: SINGLE FLOATING BOTTOM SCRUBBER & MOMENT DOCK -->
-    <section class="playback" aria-label="Timeline Scrubber and Moment Atlas">
-      <!-- Quick-Jump Moment Atlas Strip -->
-      <div id="moments" class="moments-strip" aria-label="Decisive Moments"></div>
+    <!-- LAYER 0: SINGLE BOTTOM BAR (MOMENT PILLS + PLAY + 1 ELEVATION WAVE) -->
+    <section class="playback" aria-label="Timeline and Key Moments">
+      <div id="moments" class="moments-strip" aria-label="Key Moments"></div>
 
       <div class="transport">
         <button id="play" type="button" aria-label="Pause activity replay">Ⅱ</button>
         <div class="transport-readout">
-          <strong id="posDistance">0.00 km</strong>
+          <strong id="posDistance">0.0 km</strong>
           <small id="posTime">0:00</small>
         </div>
         <div class="compare-pill" id="compareBanner" hidden>
@@ -125,56 +97,78 @@
         </div>
 
         <div class="profile-inline">
-          <div class="profile-head">
-            <span id="activityDistance">11.1 KM</span>
-            <span id="profileRangeLabel">10m – 110m</span>
-          </div>
-          <canvas id="profileCanvas" height="46" aria-label="Interactive elevation and split contour. Click or drag to scrub route position."></canvas>
-          <input id="scrub" aria-label="Replay progress" type="range" min="0" max="1000" value="0" step="1">
+          <canvas id="profileCanvas" height="42" aria-label="Elevation profile. Click or drag to scrub."></canvas>
+          <input id="scrub" aria-label="Replay progress" type="range" min="0" max="1000" value="0" step="1" hidden>
         </div>
 
         <button class="speedBtn" id="speed" type="button" aria-label="Playback speed">1×</button>
       </div>
     </section>
 
-    <!-- LAYER 2: ON-DEMAND LAB, GARAGE & PROVENANCE DRAWER -->
-    <aside class="lab-drawer" id="labDrawer" aria-label="Lab, Garage and Telemetry Drawer">
+    <!-- LAYER 2: "MORE ⋯" DRAWER (ALL ADVANCED OPTIONS OUT OF SIGHT UNTIL NEEDED) -->
+    <aside class="lab-drawer" id="labDrawer" aria-label="More Options">
       <div class="drawer-header">
         <div>
-          <span class="section-kicker">LAYER 02 · LAB &amp; GARAGE</span>
-          <h2>Ride Diagnosis &amp; Studio Controls</h2>
+          <span class="section-kicker">MORE OPTIONS</span>
+          <h2>Compare, Camera &amp; Gear</h2>
         </div>
-        <button type="button" class="drawer-close" id="labCloseBtn" aria-label="Close Lab Drawer">×</button>
+        <button type="button" class="drawer-close" id="labCloseBtn" aria-label="Close">×</button>
       </div>
 
-      <p class="drawer-thesis" id="rideThesisText">Covered 11.1 km at 9.4 km/h avg; peaked in Km 1 and crested the steepest ramp in Km 5.</p>
+      <p class="drawer-thesis" id="rideThesisText">Covered 11.1 km at 9.4 km/h avg.</p>
 
       <div class="stage-stats">
+        <div><small>DISTANCE</small><strong id="distanceStat">—</strong></div>
         <div><small>TIME</small><strong id="timeStat">—</strong></div>
-        <div><small>ASCENT*</small><strong id="ascentStat">—</strong></div>
+        <div><small>CLIMB</small><strong id="ascentStat">—</strong></div>
         <div><small>AVG HR</small><strong id="heartStat">—</strong></div>
-        <div id="liveGhostRow" hidden><small>GHOST GAP</small><strong id="liveGhostGap">—</strong></div>
+        <div id="liveGhostRow" hidden><small>GHOST</small><strong id="liveGhostGap">—</strong></div>
       </div>
 
       <div class="drawer-section">
-        <div class="section-kicker">01 <span>GARAGE &amp; 3D SCENE</span></div>
+        <div class="section-kicker">CAMERA &amp; MODES</div>
+        <div class="drawer-pills">
+          <button id="cinemaBtn" type="button" aria-pressed="false" class="secondary">◈ Drone Orbit</button>
+          <button id="followBtn" type="button" aria-pressed="false" class="secondary">◎ Follow Rider</button>
+          <button id="viewReset" type="button" class="secondary">↺ Reset Camera</button>
+        </div>
+        <nav class="modenav" aria-label="Experience mode" style="margin-top:8px">
+          <button type="button" class="modebtn active" data-mode="replay" aria-pressed="true">Replay</button>
+          <button type="button" class="modebtn" data-mode="cinema" aria-pressed="false">Cinema</button>
+          <button type="button" class="modebtn" data-mode="compare" aria-pressed="false">Compare</button>
+          <button type="button" class="modebtn" data-mode="worlds" aria-pressed="false">Worlds &amp; Reuse</button>
+          <button type="button" class="modebtn" data-mode="tutorials" aria-pressed="false">Tutorials</button>
+        </nav>
+        <span id="modeBadge" hidden>3D SCULPTURE</span>
+        <span id="activityDistance" hidden>11.1 KM</span>
+        <span id="profileRangeLabel" hidden>10m – 110m</span>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-kicker">RACE A GHOST OR CHANGE GEAR</div>
         <div class="drawer-grid">
+          <button type="button" class="secondary full" id="ghostSampleBtn"><span>Race Sample Ghost (+18s)</span><span>⇄</span></button>
+          <label for="compareFile" class="secondary full" style="position:relative;cursor:pointer">
+            <span>Compare with another workout file</span>
+            <span>+</span>
+            <input type="file" id="compareFile" accept=".gpx,.tcx,.fit,.json,application/gpx+xml,application/json,application/octet-stream" style="position:absolute;opacity:0;inset:0;cursor:pointer">
+          </label>
           <label class="secondary full">
-            <span>KONA.m Bike Avatar</span>
-            <select id="equipmentSelect" aria-label="Select KONA.m bicycle study">
-              <option value="canyon-cfr-2027">Speedmax CFR AXS (2027)</option>
-              <option value="canyon-slx-2027">Speedmax CF SLX 8 (2027)</option>
+            <span>Bike / Avatar</span>
+            <select id="equipmentSelect" aria-label="Select bicycle">
+              <option value="canyon-cfr-2027">Speedmax CFR (2027)</option>
+              <option value="canyon-slx-2027">Speedmax CF SLX (2027)</option>
               <option value="canyon-speedmax-cf-2011">Speedmax CF (2011)</option>
               <option value="canyon-speedmax-three-2005">Speedmax Three (2005)</option>
-              <option value="">Runner / No Bike</option>
+              <option value="">Runner</option>
             </select>
           </label>
           <button class="secondary full" id="propsToggleBtn" type="button" aria-pressed="true">
-            <span>Procedural 3D Studio Props</span>
+            <span>3D Trees &amp; Rocks</span>
             <span id="propsCountBadge">24 props · ON</span>
           </button>
           <label for="photoInput" class="secondary full" style="position:relative;cursor:pointer">
-            <span>Pin local photo on 3D route</span>
+            <span>Pin photo on route</span>
             <span id="photoCountBadge">0 photos</span>
             <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple style="position:absolute;opacity:0;inset:0;cursor:pointer">
           </label>
@@ -182,42 +176,35 @@
       </div>
 
       <div class="drawer-section">
-        <div class="section-kicker">02 <span>ROUTE, GHOST &amp; PRIVACY LAB</span></div>
+        <div class="section-kicker">PRIVACY &amp; EXPORT</div>
         <div class="drawer-grid">
-          <button class="secondary full" id="demoBtn" type="button"><span>Reset to Sample Coastal Loop</span><span>→</span></button>
-          <label for="compareFile" class="secondary full" style="position:relative;cursor:pointer">
-            <span>Import second file as Ghost</span>
-            <span>+</span>
-            <input type="file" id="compareFile" accept=".gpx,.tcx,.fit,.json,application/gpx+xml,application/json,application/octet-stream" style="position:absolute;opacity:0;inset:0;cursor:pointer">
-          </label>
           <button type="button" id="redactPinBtn" class="secondary full">
-            <span>Pin 500 m privacy zone at playhead</span>
+            <span>Hide 500 m around current point</span>
             <span id="redactCountBadge">0 pins</span>
           </button>
-          <button type="button" id="specBtn" class="secondary full">
-            <span>Worlds &amp; KONA.m Reuse Cards</span>
-            <span>◈</span>
+          <button type="button" id="bundleBtn" class="secondary full">
+            <span>Export redacted .stride.json</span>
+            <span>⇩</span>
           </button>
-          <button type="button" id="tutorialLaunchBtn" class="secondary full">
-            <span>Interactive Tutorials &amp; Tour</span>
-            <span>8 steps →</span>
-          </button>
+          <button class="secondary full" id="demoBtn" type="button"><span>Reset to Sample Route</span><span>→</span></button>
+          <button type="button" id="specBtn" class="secondary full"><span>Worlds &amp; Bike Catalog</span><span>◈</span></button>
+          <button type="button" id="tutorialLaunchBtn" class="secondary full"><span>Interactive Tour</span><span>8 steps →</span></button>
         </div>
       </div>
 
       <div id="worldsPanel" class="worlds-drawer" hidden>
-        <div class="section-kicker">03 <span>WORLDS, GARAGE &amp; TELEMETRY CONTRACTS</span></div>
+        <div class="section-kicker">WORLDS &amp; BICYCLE CATALOG</div>
         <div id="worldsContent" class="worlds-grid"></div>
       </div>
 
       <div id="tutorialsPanel" class="worlds-drawer tutorials-drawer" hidden>
-        <div class="section-kicker">04 <span>INTERACTIVE TUTORIALS (CLICK TO RUN LIVE)</span></div>
+        <div class="section-kicker">INTERACTIVE TOUR</div>
         <div id="tutorialsContent" class="tutorials-grid"></div>
       </div>
 
       <section class="how" id="how">
-        <div class="section-kicker">THE METHOD · Truth underneath. Wonder on top.</div>
-        <p id="dataTruth">Original GPS positions and timestamps power the metrics. World terrain and lighting are illustrative. Zero cloud upload; Strava API is not used.</p>
+        <div class="section-kicker">Truth underneath. Wonder on top.</div>
+        <p id="dataTruth">Processed 100% on your device. First and last 700 m are automatically hidden when sharing.</p>
       </section>
     </aside>
   </div>

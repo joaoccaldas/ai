@@ -415,16 +415,13 @@ function updateLive(){
     const bin = a.bins?.find(b => b.km === curKm);
     const isClimbKm = a.climb?.km === curKm && a.climb?.ascent > 0;
     const isFastKm = a.fastest?.km === curKm;
-    const roleTag = isFastKm ? ' · FASTEST 1 KM CORRIDOR' : isClimbKm ? ' · STEEPEST 1 KM CLIMB' : '';
-    $('causalHudTitle').textContent = `Km ${curKm}${roleTag} · ${(p.target/1000).toFixed(2)} km`;
+    const roleTag = isFastKm ? ' · Fastest Km' : isClimbKm ? ' · Steepest Climb' : '';
+    $('causalHudTitle').textContent = `Km ${curKm}${roleTag}`;
     const parts = [];
-    if(speed!=null)parts.push(`${speed.toFixed(1)} km/h`);
-    if(grade!=null)parts.push(`${grade>=0?'+':''}${grade.toFixed(1)}% grade`);
-    if(point.ele!=null)parts.push(`${Math.round(point.ele)} m ele`);
-    if(point.hr!=null)parts.push(`${Math.round(point.hr)} bpm`);
-    if(gap!=null)parts.push(`Ghost ${fmtDelta(gap)}`);
     if(bin)parts.push(`Split ${fmtTime(bin.seconds)}`);
-    $('causalHudWhy').textContent = parts.length ? parts.join(' · ') : (state.diagnosis?.thesis || 'Scrub route or select a Moment card to fly into that sector.');
+    if(grade!=null)parts.push(`${grade>=0?'+':''}${grade.toFixed(1)}% grade`);
+    if(gap!=null)parts.push(`Ghost ${fmtDelta(gap)}`);
+    $('causalHudWhy').textContent = parts.length ? parts.join(' · ') : 'Tap a moment below to fly there in 3D.';
   }
   drawProfile();
 }
@@ -660,22 +657,19 @@ function drawAthleteAvatar(pos, nextPos, row, pPalette, w, h){
     ctx.fill();
   }
 
-  // Floating 3D Telemetry Callout Pill above Athlete
-  const tagY = o.y - 26 * scale;
-  const bikeShort = state.equipmentRef ? state.equipmentRef.replace('canyon-','').toUpperCase() : (isRunning ? 'RUNNER' : 'ATHLETE');
-  const eleTxt = row?.ele != null ? `${Math.round(row.ele)}m` : '';
-  const hrTxt = row?.hr != null ? `${Math.round(row.hr)}bpm` : '';
-  const pillText = [bikeShort, eleTxt, hrTxt].filter(Boolean).join(' · ');
-  ctx.font = '700 9px ui-sans-serif,system-ui';
+  // Clean, non-redundant rider badge above Athlete
+  const tagY = o.y - 25 * scale;
+  const pillText = isRunning ? 'RUNNER' : 'YOU';
+  ctx.font = '700 8.5px ui-sans-serif,system-ui';
   const pw = ctx.measureText(pillText).width + 12;
   ctx.fillStyle = '#07141be6';
-  ctx.fillRect(o.x - pw * 0.5, tagY - 9, pw, 14);
+  ctx.fillRect(o.x - pw * 0.5, tagY - 9, pw, 13);
   ctx.strokeStyle = '#dbfa94aa';
   ctx.lineWidth = 1;
-  ctx.strokeRect(o.x - pw * 0.5, tagY - 9, pw, 14);
+  ctx.strokeRect(o.x - pw * 0.5, tagY - 9, pw, 13);
   ctx.fillStyle = '#f2ffe3';
   ctx.textAlign = 'center';
-  ctx.fillText(pillText, o.x, tagY + 1);
+  ctx.fillText(pillText, o.x, tagY + 0.5);
 }
 
 function draw(){

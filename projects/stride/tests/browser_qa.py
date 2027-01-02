@@ -71,8 +71,10 @@ def main():
                 overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 assert overflow <= 1, f"Horizontal overflow {overflow}px on {label}"
 
-                # Trigger Ghost Comparison & Keyboard Orbit
+                # Trigger Ghost Comparison via More drawer & Keyboard Orbit immediately closing drawer for clean Layer 0 shot
+                page.locator("#labToggleBtn").click()
                 page.locator("#ghostSampleBtn").click()
+                page.locator("#labCloseBtn").click()
                 page.wait_for_function("!document.getElementById('compareBanner').hidden")
                 canvas = page.locator("#scene")
                 canvas.focus()
@@ -90,6 +92,7 @@ def main():
             # Also capture Worlds & Reuse contract drawer on desktop
             page = browser.new_page(viewport={"width": 1440, "height": 960}, device_scale_factor=2)
             page.goto(base, wait_until="networkidle")
+            page.locator("#labToggleBtn").click()
             page.locator('[data-mode="worlds"]').click()
             page.wait_for_function("!document.getElementById('worldsPanel').hidden")
             page.wait_for_timeout(120)
